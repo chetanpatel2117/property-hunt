@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>property hunt</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: "Public Sans", sans-serif; }
+    </style>
+</head>
+<script src="auth.js"></script>
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden font-display">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-[#2a3140] bg-white dark:bg-background-dark px-10 py-3">
+<a href="daksh.html" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+<div class="text-primary size-8 flex items-center justify-center">
+<span class="material-symbols-outlined !text-[32px]">real_estate_agent</span>
+</div>
+<h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">property hunt</h2>
+</a>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Buy</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Sell</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Rent</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Agents</a>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-blue-700 transition-colors">
+<span class="truncate">List Property</span>
+</button>
+<div class="relative">
+    <button id="profileBtn" class="size-10 rounded-full bg-cover bg-center border border-gray-300 cursor-pointer hover:ring-2 hover:ring-primary transition-all" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiZrLqcJ5H7Ve2NAFgV8ydPRKT4pHw__RJD3sgdEs88mlL-rmMe7oh1Z6nDwQuw52sQFqqpsgmlaERlqyCUbfRWBR9FZmLnEY2qFdkzgAR8S-EiAszOw8_NFYyJFfuHBaJRZrY2qYBS5LBYwcPAkgoCsAzENsRAhbpnIA-T2NoEf5aXTcAz78Wiq5zrqPF-peAJRKVGXIXHVqIY-8_AT8dTNnokWJoiRz5YQgxAREVgwC3WnhtGOuAE7H-KWeByflPETLXeh6HWRjg');"></button>
+    <div id="profileMenu" class="absolute right-0 mt-2 w-48 bg-white dark:bg-[#1e2736] rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 hidden">
+        <a class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" href="profile.html">My Profile</a>
+        <hr class="border-gray-200 dark:border-gray-700 my-1">
+        <button id="navLoginLink" onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-red-600
+         hover:bg-gray-100 dark:hover:bg-gray-700">login</button>
+    </div>
+</div>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col flex-1">
+<!-- Hero Section -->
+<div class="w-full relative">
+<div class="min-h-[560px] flex flex-col items-center justify-center px-4 py-20 bg-cover bg-center bg-no-repeat relative" data-alt="Modern luxury home exterior with large glass windows at dusk" style='background-image: linear-gradient(rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB-82oMMg5ZhkNZSinH9k7DQos83qa1rAmESYVrcZs_yuA6OTHBtbiog4xU1FByt1sLrVTKpbDEqeSBw0blOX7_t6NmI_7iEM0h4CV2XAqDM3gZuHVvPNpYRbg8yaExRyUyfoCWgToAJ7aF3qfWBxDcq954PTilrFlvN_SNIRFt8oyVnOW7XhAcfaaRVEzjPwOWoRnLGMTaDfDRxkZurxdIS_PaAoNzzoZuVR97j15BDg8IKP4SNvrLt58YnpjBRX6EP_2bYmy8ItN1");'>
+<div class="relative z-10 w-full max-w-[960px] flex flex-col gap-8 text-center">
+<div class="flex flex-col gap-4">
+<h1 class="text-white text-4xl md:text-6xl font-black leading-tight tracking-[-0.033em] drop-shadow-sm">
+                                Find Your Place in the World
+                            </h1>
+<h2 class="text-gray-200 text-lg md:text-xl font-normal leading-normal max-w-2xl mx-auto drop-shadow-sm">
+                                Browse thousands of premium properties for sale and rent in your area with the most trusted real estate platform.
+                            </h2>
+</div>
+<!-- Search Module -->
+<div class="bg-white dark:bg-[#1e2736] p-4 rounded-xl shadow-xl w-full max-w-[800px] mx-auto mt-6">
+<!-- Search Tabs -->
+<div class="flex gap-4 mb-4 border-b border-gray-100 dark:border-gray-700 pb-2">
+<button class="text-primary font-bold text-sm border-b-2 border-primary pb-2 px-2">Buy</button>
+<button class="text-gray-500 dark:text-gray-400 font-medium text-sm hover:text-primary pb-2 px-2 transition-colors">Rent</button>
+<button class="text-gray-500 dark:text-gray-400 font-medium text-sm hover:text-primary pb-2 px-2 transition-colors">Sold</button>
+</div>
+<div class="flex flex-col md:flex-row gap-3 w-full items-stretch">
+<div class="flex flex-1 items-center border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-[#1e2736] rounded-lg px-3 h-12 md:h-14 focus-within:ring-2 focus-within:ring-primary focus-within:border-transparent transition-all">
+<span class="material-symbols-outlined text-[#616f89] dark:text-gray-400">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-[#111318] dark:text-white placeholder:text-[#616f89] text-base" placeholder="Address, City, Zip, or Neighborhood"/>
+</div>
+<div class="w-px bg-gray-200 dark:bg-gray-700 hidden md:block"></div>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-12 md:h-14 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/30">
+                                    Search
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats/Trust Section -->
+<div class="bg-white dark:bg-[#1e2736] py-12 border-b border-[#f0f2f4] dark:border-[#2a3140]">
+<div class="max-w-[1200px] mx-auto px-6 md:px-10">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x-0 md:divide-x divide-gray-100 dark:divide-gray-700">
+<div class="flex flex-col gap-1">
+<span class="text-3xl font-black text-[#111318] dark:text-white">12k+</span>
+<span class="text-sm text-gray-500 dark:text-gray-400 font-medium">Properties Listed</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-3xl font-black text-[#111318] dark:text-white">8.5k+</span>
+<span class="text-sm text-gray-500 dark:text-gray-400 font-medium">Happy Customers</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-3xl font-black text-[#111318] dark:text-white">240</span>
+<span class="text-sm text-gray-500 dark:text-gray-400 font-medium">Award Wins</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-3xl font-black text-[#111318] dark:text-white">24h</span>
+<span class="text-sm text-gray-500 dark:text-gray-400 font-medium">Support Available</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Properties Header -->
+<div class="max-w-[1200px] mx-auto w-full px-6 md:px-10 mt-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="text-[#111318] dark:text-white text-3xl font-bold leading-tight tracking-[-0.015em] mb-2">Featured Properties</h2>
+<p class="text-gray-500 dark:text-gray-400 text-lg">Handpicked selection of premium real estate.</p>
+</div>
+<a class="text-primary font-bold hover:underline flex items-center gap-1" href="#">
+                        View All Listings 
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Properties Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+<!-- Card 1 -->
+<div class="group flex flex-col rounded-xl overflow-hidden bg-white dark:bg-[#1e2736] shadow-sm hover:shadow-xl transition-all duration-300 border border-[#f0f2f4] dark:border-[#2a3140]">
+<div class="relative w-full aspect-[4/3] overflow-hidden">
+<div class="absolute top-4 left-4 z-10 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">For Sale</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern white house with a pool and green lawn" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA3diut6wkzFS5_CfXaSTvztV04g3tPrWT-M4ywOWTLY5ebq_J1HX4uqdBgulQnl7fK0KnmTH7D5SvptLG-AZHc09-1E3W70xO8VvB-bvEfM3KUyrIm-7MBK5LRRRrMpaC5AfxXDoly_-WlL_Z9RB71cUSx4rMpWn6w8l6_hh-uAJDSWxxd8A6R-1fbay3OOZcyfKDa2MM3X-3YzfZ8Y3rxmJXTGqd1zCcOagRVMjnDS7dmAYwWDvB7MNdnQuM6qddks63BVcVFTVJN");'></div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-bold text-[#111318] dark:text-white">$850,000</h3>
+<button class="text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#111318] dark:text-gray-200 font-semibold truncate">123 Maple Drive</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm">Austin, TX 78701</p>
+</div>
+<div class="h-px bg-gray-100 dark:bg-gray-700 my-1"></div>
+<div class="flex items-center justify-between text-gray-500 dark:text-gray-400 text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">bed</span>
+<span>3 Beds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">bathtub</span>
+<span>2 Baths</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">square_foot</span>
+<span>1,800 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col rounded-xl overflow-hidden bg-white dark:bg-[#1e2736] shadow-sm hover:shadow-xl transition-all duration-300 border border-[#f0f2f4] dark:border-[#2a3140]">
+<div class="relative w-full aspect-[4/3] overflow-hidden">
+<div class="absolute top-4 left-4 z-10 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">New</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Contemporary apartment interior with city view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB33oPDbhFdboj5jxDPj4ahhxRnS2mniAbWkjgmG9Py3Wa5JGpdIpXT9pZveFQQt7XTW7_q8st-e_nheBskLsLI9LqsyfVTLrANrx38oAyM2K4gAKANvjHMQe9VPS1Dj8OU6whMucpRPKBmdZJ40xReY9z8ecL5UdCOp-yc1HHkBzeZ4xElesHfjsgs8WG7kz12zfD4rtRvRmGOkthyhp-hoUbt6vEFJaR5d2QTtjYc9pb_A8U0j5JZzcdLWptUPq3eQaVSWyk5B9Vp");'></div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-bold text-[#111318] dark:text-white">$1,250,000</h3>
+<button class="text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#111318] dark:text-gray-200 font-semibold truncate">456 Pine Avenue</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm">Seattle, WA 98101</p>
+</div>
+<div class="h-px bg-gray-100 dark:bg-gray-700 my-1"></div>
+<div class="flex items-center justify-between text-gray-500 dark:text-gray-400 text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">bed</span>
+<span>4 Beds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">bathtub</span>
+<span>3 Baths</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">square_foot</span>
+<span>2,400 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col rounded-xl overflow-hidden bg-white dark:bg-[#1e2736] shadow-sm hover:shadow-xl transition-all duration-300 border border-[#f0f2f4] dark:border-[#2a3140]">
+<div class="relative w-full aspect-[4/3] overflow-hidden">
+<div class="absolute top-4 left-4 z-10 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">For Rent</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Suburban family home with a garden" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0lUMh7CfnboTy4AZq6bWe5kR_R8szfu_hg-5oBN1cJ0oErOZ3PP04BRX-TW9rFxNKv9g1ygmLoYIyETqkJ4TdIqfXPqgLyJOhcSDuSthJlLCEWEwuE4Mbmc8s6TBWj1lUCHxSMHeL_2vFMmENO2Nc0OexQuM7r0NMZ5_mTDfTS1eElFfwqj7vZJbNtWNbHy9QWFauqdgKuaOC6qRQHh4U8R9qpJzFRo7vqyi8sREuimjPiwVrIkvmhTH3dOS2lCKLGwjxqtTerFJE");'></div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-bold text-[#111318] dark:text-white">$3,200 <span class="text-sm font-normal text-gray-500 dark:text-gray-400">/mo</span></h3>
+<button class="text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#111318] dark:text-gray-200 font-semibold truncate">789 Oak Lane</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm">Denver, CO 80203</p>
+</div>
+<div class="h-px bg-gray-100 dark:bg-gray-700 my-1"></div>
+<div class="flex items-center justify-between text-gray-500 dark:text-gray-400 text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">bed</span>
+<span>2 Beds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">bathtub</span>
+<span>2 Baths</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">square_foot</span>
+<span>1,100 sqft</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    // Initialize login/logout button based on auth state
+    function updateAuthButton() {
+        const navLoginLink = document.getElementById('navLoginLink');
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        
+        if (isLoggedIn) {
+            navLoginLink.textContent = 'Logout';
+            navLoginLink.onclick = function() { logout(); };
+        } else {
+            navLoginLink.textContent = 'Login';
+            navLoginLink.onclick = function() { login(); };
+        }
+    }
+
+    // Call on page load
+    updateAuthButton();
+
+    // Call this function after successful login
+    function handleLoginSuccess() {
+        localStorage.setItem('isLoggedIn', 'true');
+        updateAuthButton();
+    }
+
+    // Update logout function
+    function logout() {
+        localStorage.setItem('isLoggedIn', 'false');
+        updateAuthButton();
+    }
+    
+    document.getElementById('profileBtn').addEventListener('click', function() {
+        document.getElementById('profileMenu').classList.toggle('hidden');
+    });
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('#profileBtn') && !e.target.closest('#profileMenu')) {
+            document.getElementById('profileMenu').classList.add('hidden');
+        }
+    });
+
+document.addEventListener('DOMContentLoaded', function () {
+    try {
+        if (typeof getCurrentUser === 'function') {
+            const user = getCurrentUser();
+            const navLogin = document.getElementById('navLoginLink');
+            if (user && navLogin) {
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700';
+                logoutBtn.textContent = 'Logout';
+                logoutBtn.onclick = function () {
+                    // Clear all login details
+                    localStorage.clear();
+                    sessionStorage.clear();
+                    window.location.href = 'daksh.html';
+                };
+
+                navLogin.replaceWith(logoutBtn);
+            }
+        }
+    } catch (e) {
+        console.error('Auth check error:', e);
+    }
+});
+</script>
+</body></html>

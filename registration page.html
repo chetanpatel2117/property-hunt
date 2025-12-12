@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register - EstateHome</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: "Public Sans", sans-serif; }
+    </style>
+</style>
+<script src="auth.js"></script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden font-display">
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-[#2a3140] bg-white dark:bg-background-dark px-10 py-3">
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-4 text-inherit no-underline" href="#">
+<div class="text-primary size-8 flex items-center justify-center">
+<span class="material-symbols-outlined !text-[32px]">real_estate_agent</span>
+</div>
+<h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">EstateHome</h2>
+</a>
+</div>
+</header>
+<main class="flex flex-col flex-1 items-center justify-center py-10 px-4">
+<div class="flex w-full max-w-[1000px] bg-white dark:bg-[#1e2736] rounded-2xl shadow-xl overflow-hidden min-h-[600px] border border-[#f0f2f4] dark:border-[#2a3140]">
+<div class="hidden md:flex flex-col w-5/12 relative bg-primary text-white p-10 justify-between">
+<div class="absolute inset-0 z-0 opacity-40 mix-blend-multiply bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB-82oMMg5ZhkNZSinH9k7DQos83qa1rAmESYVrcZs_yuA6OTHBtbiog4xU1FByt1sLrVTKpbDEqeSBw0blOX7_t6NmI_7iEM0h4CV2XAqDM3gZuHVvPNpYRbg8yaExRyUyfoCWgToAJ7aF3qfWBxDcq954PTilrFlvN_SNIRFt8oyVnOW7XhAcfaaRVEzjPwOWoRnLGMTaDfDRxkZurxdIS_PaAoNzzoZuVR97j15BDg8IKP4SNvrLt58YnpjBRX6EP_2bYmy8ItN1");'></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-white/90">real_estate_agent</span>
+<span class="text-lg font-bold text-white/90">EstateHome</span>
+</div>
+<h2 class="text-3xl font-bold leading-tight mb-4">Join the world's leading real estate platform.</h2>
+<ul class="flex flex-col gap-3 text-blue-100 mt-6">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Save your favorite properties</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Get personalized alerts</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Track property value history</span>
+</li>
+</ul>
+</div>
+<div class="relative z-10 text-sm text-blue-100/80">
+                        © 2024 EstateHome Inc.
+                    </div>
+</div>
+<div class="w-full md:w-7/12 p-8 md:p-12 flex flex-col justify-center">
+<div class="max-w-md mx-auto w-full">
+<div class="mb-8">
+<h1 class="text-2xl md:text-3xl font-bold text-[#111318] dark:text-white mb-2">Create an account</h1>
+<p class="text-gray-500 dark:text-gray-400">Fill in your details below to get started.</p>
+</div>
+<div id="regMessage" class="mb-4 p-3 rounded-lg text-center text-sm font-medium transition-all" style="display:none"></div>
+<form id="registrationForm" class="flex flex-col gap-5">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#111318] dark:text-white" for="name">Full Name</label>
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-[#101622] px-4 py-3 pl-11 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white dark:placeholder-gray-500 transition-all" id="name" placeholder="full name" type="text" required/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">person</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#111318] dark:text-white" for="email">Email Address</label>
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-[#101622] px-4 py-3 pl-11 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white dark:placeholder-gray-500 transition-all" id="email" placeholder="Email Address" type="email" required/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">mail</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#111318] dark:text-white" for="phone">Phone Number</label>
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-[#101622] px-4 py-3 pl-11 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white dark:placeholder-gray-500 transition-all" id="phone" placeholder="phone number" type="tel" />
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">call</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#111318] dark:text-white" for="password">Password</label>
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-[#101622] px-4 py-3 pl-11 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white dark:placeholder-gray-500 transition-all" id="password" placeholder="••••••••" type="password" required/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">lock</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#111318] dark:text-white" for="confirm">Confirm Password</label>
+<div class="relative">
+<input class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-[#101622] px-4 py-3 pl-11 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white dark:placeholder-gray-500 transition-all" id="confirm" placeholder="••••••••" type="password" required/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">lock_reset</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-blue-700 text-white rounded-lg px-4 py-3.5 text-base font-bold shadow-lg shadow-blue-500/30 transition-all mt-2 transform active:scale-[0.98]" type="button" onclick="handleRegister(event)">
+                                Create Account
+                            </button>
+</form>
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="bg-white dark:bg-[#1e2736] px-2 text-gray-500">or register with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 w-full border border-gray-200 dark:border-gray-600 rounded-lg py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path></svg>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-200">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 w-full border border-gray-200 dark:border-gray-600 rounded-lg py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+<svg class="w-5 h-5 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-200">Facebook</span>
+</button>
+</div>
+<div class="mt-8 text-center">
+<p class="text-sm text-gray-500 dark:text-gray-400">
+                                Already have an account? 
+                                <a class="text-primary font-bold hover:underline ml-1" href="login page.html">Log in here</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>
