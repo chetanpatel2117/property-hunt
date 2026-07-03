@@ -226,19 +226,14 @@ function displayProperties(properties) {
                     ${prop.bathrooms ? `<div class="flex items-center gap-1"><span class="material-symbols-outlined text-lg">bathtub</span><span>${prop.bathrooms} Baths</span></div>` : ''}
                     ${prop.square_feet ? `<div class="flex items-center gap-1"><span class="material-symbols-outlined text-lg">square_foot</span><span>${prop.square_feet.toLocaleString()} sqft</span></div>` : ''}
                 </div>
-                <div class="flex gap-2 mt-auto">
-                    <button onclick="addToCart({id: ${prop.id}, title: '${prop.title.replace(/'/g, "\\'")}', price: ${prop.price}, city: '${prop.city}', thumbnail_image: '${(prop.thumbnail_image || (prop.images && prop.images[0]) || '').replace(/'/g, "\\'")}', images: []}, this)" class="flex-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-[#111318] dark:text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1">
-                        <span class="material-symbols-outlined text-base">shopping_cart</span>
-                        Add to Cart
-                    </button>
-                    <button onclick="buyNow({id: ${prop.id}, title: '${prop.title.replace(/'/g, "\\'")}', price: ${prop.price}, city: '${prop.city}', thumbnail_image: '${(prop.thumbnail_image || (prop.images && prop.images[0]) || '').replace(/'/g, "\\'")}', images: []}, this)" class="flex-1 bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1">
-                        <span class="material-symbols-outlined text-base">shopping_bag</span>
-                        Buy Now
-                    </button>
-                </div>
             </div>
         `;
-        
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', function(event) {
+            if (!event.target.closest('button')) {
+                window.location.href = 'property-detail.html?id=' + encodeURIComponent(prop.id);
+            }
+        });
         container.appendChild(card);
     });
 }
@@ -267,6 +262,22 @@ document.getElementById('cityFilter').addEventListener('change', applyFilters);
 document.getElementById('typeFilter').addEventListener('change', applyFilters);
 document.getElementById('minPrice').addEventListener('change', applyFilters);
 document.getElementById('maxPrice').addEventListener('change', applyFilters);
+
+const profileBtn = document.getElementById('profileBtn');
+const profileMenu = document.getElementById('profileMenu');
+
+if (profileBtn && profileMenu) {
+    profileBtn.addEventListener('click', function(event) {
+        event.stopPropagation();
+        profileMenu.classList.toggle('hidden');
+    });
+}
+
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('#profileBtn') && !e.target.closest('#profileMenu')) {
+        profileMenu?.classList.add('hidden');
+    }
+});
 </script>
 
 </body>

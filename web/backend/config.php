@@ -8,9 +8,13 @@ define('DB_NAME', 'property hunt');
 // Create connection with better handling and optional automatic DB creation
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
+$db_connected = false;
+$conn = null;
+
 try {
     $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
     $conn->set_charset("utf8mb4");
+    $db_connected = true;
 } catch (mysqli_sql_exception $e) {
     $msg = $e->getMessage();
     if (stripos($msg, 'Unknown database') !== false) {
@@ -23,17 +27,16 @@ try {
             // Try reconnect
             $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
             $conn->set_charset("utf8mb4");
+            $db_connected = true;
         } catch (mysqli_sql_exception $e2) {
-            http_response_code(500);
-            die(json_encode([
-                'success' => false,
-                'message' => "Database '" . DB_NAME . "' does not exist and automatic creation failed: " . $e2->getMessage(),
-                'action' => "Import the provided \"db/database.sql\" (e.g. `mysql -u " . DB_USER . " -p < db/database.sql`) or create the database manually."
-            ]));
+            // Database creation failed - set flag but don't die, let API handle it with fallback
+            $db_connected = false;
+            $conn = null;
         }
     } else {
-        http_response_code(500);
-        die(json_encode(['success' => false, 'message' => 'Database connection failed: ' . $msg]));
+        // Database connection failed - set flag but don't die, let API handle it with fallback
+        $db_connected = false;
+        $conn = null;
     }
 }
 

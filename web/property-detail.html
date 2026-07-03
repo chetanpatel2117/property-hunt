@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Horizon Penthouse - Property Hunt</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#0053db",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#5e6e85",
+                        "secondary-container": "#d5e0f8",
+                        "tertiary": "#46566c",
+                        "primary": "#004ac6",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-bright": "#faf8ff",
+                        "surface-dim": "#d9d9e5",
+                        "on-primary-fixed": "#00174b",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e7e7f3",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "inverse-surface": "#2e3039",
+                        "on-error-container": "#93000a",
+                        "secondary": "#545f73",
+                        "outline": "#737686",
+                        "on-background": "#191b23",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "background": "#faf8ff",
+                        "secondary-fixed": "#d8e3fb",
+                        "surface-container-highest": "#e1e2ed",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container": "#ededf9",
+                        "on-surface": "#191b23",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#111c2d",
+                        "surface-container-low": "#f3f3fe",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-container": "#2563eb",
+                        "surface": "#faf8ff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e1e2ed",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#e9f0ff",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-surface-variant": "#434655",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-secondary-container": "#586377",
+                        "on-secondary-fixed-variant": "#3c475a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "sm": "0.5rem",
+                        "xs": "0.25rem",
+                        "container-max": "1440px",
+                        "sidebar-width": "260px",
+                        "md": "1rem",
+                        "base": "4px",
+                        "gutter": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-md-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/animations.js"></script>
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden font-display">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-border-color bg-white px-10 py-3">
+<a href="index.html" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+<div class="text-primary size-8 flex items-center justify-center">
+<span class="material-symbols-outlined !text-[32px]">real_estate_agent</span>
+</div>
+<h2 class="text-text-main text-lg font-bold leading-tight tracking-[-0.015em]">property hunt</h2>
+</a>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-text-main text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="agents.html">Agents</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="properties.html">Properties</a>
+<a class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-blue-700 transition-colors" href="list-property.html">
+<span class="truncate">List Property</span>
+</a>
+<!-- Cart button -->
+<a href="cart.html" class="relative text-[#111318] dark:text-gray-200 hover:text-primary transition-colors">
+    <span class="material-symbols-outlined !text-[28px]">shopping_cart</span>
+    <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden"></span>
+</a>
+<div class="relative">
+    <button id="profileBtn" class="size-10 rounded-full bg-cover bg-center border border-gray-300 cursor-pointer hover:ring-2 hover:ring-primary transition-all" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiZrLqcJ5H7Ve2NAFgV8ydPRKT4pHw__RJD3sgdEs88mlL-rmMe7oh1Z6nDwQuw52sQFqqpsgmlaERlqyCUbfRWBR9FZmLnEY2qFdkzgAR8S-EiAszOw8_NFYyJFfuHBaJRZrY2qYBS5LBYwcPAkgoCsAzENsRAhbpnIA-T2NoEf5aXTcAz78Wiq5zrqPF-peAJRKVGXIXHVqIY-8_AT8dTNnokWJoiRz5YQgxAREVgwC3WnhtGOuAE7H-KWeByflPETLXeh6HWRjg');"></button>
+    <div id="profileMenu" class="absolute right-0 mt-2 w-48 bg-surface-light rounded-lg shadow-lg border border-gray-200 hidden">
+        <a class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" href="profile.html">My Profile</a>
+        <hr class="border-gray-200 dark:border-gray-700 my-1">
+        <button id="navLoginLink" onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700">login</button>
+        <hr class="border-gray-200 dark:border-gray-700 my-1">
+        <a href="admin/login.html" class="block px-4 py-2 text-sm text-blue-600 hover:bg-gray-100 dark:hover:bg-gray-700">Admin Panel</a>
+    </div>
+</div>
+</div>
+</header>
+<!-- Hero Gallery -->
+<section class="grid grid-cols-12 gap-4 p-10">
+<div class="col-span-8 h-[613px] overflow-hidden rounded-2xl relative group cursor-pointer">
+<img id="heroImage" alt="Main Property Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC16nVrtbiiX9BOjGlPwR3IuBTcWqx-91_j5t9NfzZJ5atU5nCabFNoIQUxk8E9qCSinB8Q9UBHX1PLHpCJdj424YY7BMZvIc2243hQzCcvsbWNdNRsFkqXt7rBPippdT0TvUjIGAQQWKRFRAc9Zi2-17aiBanmLHf-nnL0VYvcODaIJmujQsAmTMJlO6k5BKhf_ZXV8Q1EGhSpck8vB9tNeAlPDczAJBURfwaiJA51I0TqGYs96NTdoHD60Luls3ndoefwaQLiuZLM"/>
+<div class="absolute top-6 left-6 flex flex-col gap-2">
+<span class="bg-surface-container-lowest/90 backdrop-blur-md text-on-surface px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined">star</span> Featured
+                        </span>
+<span class="bg-surface-container-lowest/90 backdrop-blur-md text-on-surface px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined">360</span> Virtual Tour
+                        </span>
+</div>
+<div class="absolute bottom-6 left-6">
+<button class="bg-surface-container-lowest/90 backdrop-blur-md text-on-surface px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 shadow-sm hover:bg-surface-container-lowest/100 transition-colors">
+<span class="material-symbols-outlined">photo_library</span>
+                            Show all photos
+                        </button>
+</div>
+</div>
+<div class="col-span-4 flex flex-col gap-4">
+<div class="h-1/2 overflow-hidden rounded-2xl relative group cursor-pointer">
+<img id="galleryImage1" class="w-full h-[300px] object-cover group-hover:scale-120 transition-transform duration-500" alt="Living Room View" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQ-auw5SMe83xSMjIDHdiZP-SMNKB-DDcKD-gpraqYJUKRiP4RLqBDCGRh8UMSjm_9co90mBqCnZAkaGwynhMFhezK9x3T88BJhYJB49HidqcD_lMDj1DqQKc4jHO88fy6Uqx6r13GUEo0H7AaQ4eTepynUd4fWgYYyX7hGxSLRtioROOD0sacbSiPNXpwtZ6b5pPAcv8uP9vevmkHt_DntywjiAPptMsNR6vY9J55H01pEgxPZFdLmDGRwpILWUW_8JKyrDKV70B"/>
+</div>
+<div class="h-1/2 overflow-hidden rounded-2xl relative group cursor-pointer">
+<img id="galleryImage2" class="w-full h-[300px] object-cover group-hover:scale-110 transition-transform duration-500" alt="Kitchen View" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN4V6oz6Q0O2mgKtYrhbMIlFOgYldDOIHsMSs_2yvFb9NVy2NhdJXxGZLSiU59Hgm4fSP-NkQFE6cfgr0aMCkoyT5K28AzF5FTGR_UsrB4IcGrUF3tnb6tzXTyMbhSsnQOfIA9uh-HjZON30lvi63R_WrL3HYZdEYFuQMeyKsdVDjI8t1Jp7PFnAaApwOOcjspkYj-zSAviwLP9Xz8QziC2psw7QfXE6LMN3ljI8LSKae04-rXtUWD9mUABqLTlxDQaiVM3_FT7Qvs"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="bg-surface-container-lowest/90 backdrop-blur-md text-on-surface px-4 py-2 rounded-lg text-sm font-bold shadow-sm" id="more-photos">+0 more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Layout: 2 Columns (Main Info / CTA Card) -->
+<div class="grid grid-cols-12 gap-10 px-10 py-12">
+<!-- Left: Content -->
+<div class="col-span-8 space-y-12">
+<!-- Core Information -->
+<div class="border-b border-solid border-border-color pb-8">
+<div class="flex items-start justify-between gap-6">
+<div class="flex-1 min-w-0">
+<h1 id="propertyTitle" class="font-display-lg text-display-lg text-on-surface leading-tight">The Horizon Penthouse</h1>
+<div class="flex items-center gap-4 mt-2 text-on-surface-variant">
+<span class="material-symbols-outlined">location_on</span>
+<span id="propertyLocation" class="text-body-lg">Skyline Blvd, Central District, Metropolis</span>
+</div>
+</div>
+<div class="text-right">
+<p id="propertyPrice" class="text-primary font-bold text-3xl">1,450,000</p>
+<p class="text-on-surface-variant">Estimated Mortgage: 6,200/mo</p>
+</div>
+</div>
+<div class="flex items-center gap-8 mt-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bed</span>
+</div>
+<div>
+<p id="bedroomCount" class="font-bold text-lg">4</p>
+<p class="text-xs text-on-surface-variant uppercase font-semibold">Bedrooms</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bathtub</span>
+</div>
+<div>
+<p id="bathroomCount" class="font-bold text-lg">3.5</p>
+<p class="text-xs text-on-surface-variant uppercase font-semibold">Bathrooms</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">square_foot</span>
+</div>
+<div>
+<p id="sqftCount" class="font-bold text-lg">3,250</p>
+<p class="text-xs text-on-surface-variant uppercase font-semibold">Sq Ft</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">garage</span>
+</div>
+<div>
+<p id="parkingCount" class="font-bold text-lg">2</p>
+<p class="text-xs text-on-surface-variant uppercase font-semibold">Parking</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Description -->
+<section class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">About this property</h3>
+<p class="text-body-lg text-on-surface-variant leading-relaxed">
+                            Experience the pinnacle of urban living in this meticulously designed penthouse. Featuring double-height ceilings and panoramic floor-to-ceiling windows, the space is flooded with natural light and offers breathtaking views of the Metropolis skyline. The open-concept living area flows seamlessly into a professional-grade chef's kitchen, complete with bespoke cabinetry and high-end Sub-Zero appliances.
+                        </p>
+<p class="text-body-lg text-on-surface-variant leading-relaxed">
+                            The master suite serves as a private sanctuary with an integrated smart-home system, a walk-in dressing room, and a spa-like ensuite bathroom featuring heated marble floors and a deep soaking tub. Residents also enjoy access to the building's premium amenities, including a 24/7 concierge, a state-of-the-art fitness center, and a heated rooftop pool.
+                        </p>
+<button class="text-primary font-bold hover:underline">Read more</button>
+</section>
+<!-- Amenities -->
+<section class="space-y-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Specifications &amp; Amenities</h3>
+<div class="grid grid-cols-3 gap-6">
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">wifi</span>
+<span class="font-medium">Fiber Optic Wi-Fi</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">pool</span>
+<span class="font-medium">Private Pool</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">local_parking</span>
+<span class="font-medium">Reserved Parking</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">fitness_center</span>
+<span class="font-medium">Luxury Gym</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">ac_unit</span>
+<span class="font-medium">Smart HVAC</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">security</span>
+<span class="font-medium">24/7 Security</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">pets</span>
+<span class="font-medium">Pet Friendly</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">local_parking</span>
+<span class="font-medium">Reserved Parking</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-outline-variant hover:border-primary transition-colors bg-white shadow-sm">
+<span class="material-symbols-outlined text-primary">local_parking</span>
+<span class="font-medium">Reserved Parking</span>
+</div>
+</div>
+</section>
+<!-- Interactive Media -->
+<section class="space-y-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Interactive Tours</h3>
+<div class="grid grid-cols-2 gap-6 hide-scrollbar overflow-x-auto w-full">
+<div class="w-full aspect-video bg-surface-container-high rounded-2xl flex flex-col items-center justify-center relative overflow-hidden group cursor-pointer" style="max-height: 220px;">
+<img alt="Video Placeholder" width="640" height="360" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNav0ygVIE6Ll345jpJvWwm_JcMZtVNPr8EHerUQl6ekEiBTH8xbMRbvNl75d3L9_0SEr78QBtJtQhugs1vCnW2BzTdRFYHhYKZlyPaqdcV0tFW-D6jOcPV8yJS5ct_RvbCIa0OpCkn5QQSDowEfiBxVEvDnfT7l_JGtgPVnAlATVS3k6yWl_wM2juSa-7jMJ0AJ5Swv1Pc6L1ztVvBOjY66eCIQn-wKWKIudJ3-ua1m1BdPwdNKTLzgL8D0GszbFgoF0TikrCKYWB"/>
+<div class="relative z-10 w-16 h-16 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">play_arrow</span>
+</div>
+<span class="relative z-10 font-bold mt-4 text-on-surface">Watch Property Film</span>
+</div>
+<div class="w-full aspect-video bg-surface-container-high rounded-2xl flex flex-col items-center justify-center relative overflow-hidden group cursor-pointer" style="max-height: 220px;">
+<img alt="3D Tour Placeholder" width="640" height="360" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNav0ygVIE6Ll345jpJvWwm_JcMZtVNPr8EHerUQl6kEiBTH8xbMRbvNl75d3L9_0SEr78QBtJtQhugs1vCnW2BzTdRFYHhYKZlyPaqdcV0tFW-D6jOcPV8yJS5ct_RvbCIa0OpCkn5QQSDowEfiBxVEvDnfT7l_JGtgPVnAlATVS3k6yWl_wM2juSa-7jMJ0AJ5Swv1Pc6L1ztVvBOjY66eCIQn-wKWKIudJ3-ua1m1BdPwdNKTLzgL8D0GszbFgoF0TikrCKYWB"/>
+<div class="relative z-10 w-16 h-16 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-primary shadow-xl group-hover:scale-110 transition-transform"> 
+<span class="material-symbols-outlined text-3xl">360</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Location Section -->
+<section class="space-y-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Location &amp; Neighborhood</h3>
+<div class="h-[320px] w-full rounded-2xl bg-surface-container overflow-hidden relative shadow-inner">
+<div class="absolute inset-0 grayscale opacity-40">
+<img alt="Map Background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1l2amWCzN0rf-LQapIXNgXaxRC82P1ACu5cZF2smLYFpnx_N9zYJgZmZt6UxPz-C3vr8fKRzyV5AzX3F04rICa3kThsf0CM7FSAzXtO7dgxmTFS-h9W21d1N9sk_0_rzDHTaOV7pDNQ3QG7bfWKaZudwPF7TvQE0-OiC_11g8e97jtreDfgxjq2EQb1L7Q9ZwCujjwREkALU87b415v7_eXhPBxBMeP8d5Gf4syhT1kkRjIDJpS2mgW5v-Gf9dXctcGCA0ifFJSkT"/>
+</div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-2xl border-4 border-white animate-bounce">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+</div>
+<div class="absolute bottom-6 left-6 bg-white p-4 rounded-xl shadow-xl max-w-xs border border-outline-variant">
+<p class="font-bold text-on-surface">mumbai</p>
+<p class="text-sm text-on-surface-variant">Maharashtra, India</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6 mt-6">
+<div class="space-y-4">
+<h4 class="font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">school</span> Schools
+                                </h4>
+<ul class="space-y-2">
+<li class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Westside Academy</span>
+<span class="font-bold">0.4 miles</span>
+</li>
+<li class="flex justify-between text-sm">
+<span class="text-on-surface-variant">St. Jude High School</span>
+<span class="font-bold">1.2 miles</span>
+</li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">train</span> Transit
+                                </h4>
+<ul class="space-y-2">
+<li class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Central Metro Station</span>
+<span class="font-bold">2 mins walk</span>
+</li>
+<li class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Airport Shuttle Hub</span>
+<span class="font-bold">10 mins drive</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+<!-- Right: Sticky CTA Card -->
+<div class="col-span-4 sticky top-28 space-y-6">
+<div class="bg-white rounded-2xl shadow-xl border border-outline-variant p-6 space-y-6 overflow-hidden relative">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary-fixed to-primary"></div>
+<div class="flex justify-between items-center">
+<div>
+<p class="text-xs text-on-surface-variant uppercase font-bold tracking-widest">Lease Option</p>
+<p class="text-2xl font-black text-on-surface">₹5,500 <span class="text-sm font-medium text-on-surface-variant">/month</span></p>
+</div>
+<span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-green-100 text-green-700">Available</span>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between group cursor-pointer hover:border-primary transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+<div>
+<p class="text-xs text-on-surface-variant">Viewing Date</p>
+<p class="font-bold text-sm">Select a date</p>
+</div>
+
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between group cursor-pointer hover:border-primary transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">group</span>
+<div>
+<p class="text-xs text-on-surface-variant">Visitors</p>
+<p class="font-bold text-sm">2 Adults, 0 Children</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-3">
+    <button class="w-full border-2 border-primary text-primary py-4 rounded-xl font-bold text-lg hover:bg-primary-fixed/30 transition-all">
+                                add to cart 
+                            </button>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
+                                Book a Visit
+                            </button>
+<button id="pay-btn" class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
+                                Booking amount: ₹5,500  
+                            </button>
+</div>
+<div class="pt-4 border-t border-outline-variant text-center">
+<p class="text-sm text-on-surface-variant">No booking fees • Verified Property</p>
+</div>
+</div>
+<!-- Agent Card -->
+<div class="bg-white rounded-2xl shadow-lg border border-outline-variant p-6 flex items-center gap-4">
+<img alt="Listing Agent" class="w-16 h-16 rounded-full object-cover border-4 border-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDv1Jo9AWchmzmSq4XNeWpWL9MtSv4MWjPqT8abPSGkWcHcqj4BMJTwHSF2cuEK-OLZP5FBBt0gGKbcOdzv16zMiW5xKyAT5plpVqs-OH2YuXZwqdRFbfGa6PXjt6q8uHc5R9baoVs2ePWC2qnDxIBaTWfszTqZ2bXCjbZD478qzrV6C51T66CDI0COdtwrqK7PduCMgyfFOrQdynyYFO9KZw1Kpqkq0vjK748_Vv99UwUW0qvhelJsFF-Uh-1uL_Wd6YMDk9lCCzp"/>
+<div class="flex-1">
+<p class="text-xs font-bold text-primary uppercase">Listing Agent</p>
+<h4 class="font-bold text-on-surface">vijay sharma</h4>
+<div class="flex items-center gap-1 text-xs text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]">star</span>
+<span class="ml-1">(124 reviews)</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined text-xl">chat_bubble</span>
+</button>
+</div>
+<!-- Documents -->
+<div class="bg-white rounded-2xl shadow-lg border border-outline-variant p-6 space-y-4">
+<h4 class="font-bold text-on-surface">Property Documents</h4>
+<div class="space-y-2">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">picture_as_pdf</span>
+<span class="text-sm font-medium">Property Brochure.pdf</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">download</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">picture_as_pdf</span>
+<span class="text-sm font-medium">Terms of Lease.pdf</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">download</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Floor Plans -->
+<section class="space-y-6 pt-8">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Floor Plans</h3>
+<div class="flex gap-2">
+<button class="px-6 py-2 bg-primary text-on-primary rounded-full text-sm font-bold">First Floor</button>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-sm font-bold hover:bg-primary-fixed transition-colors">Second Floor</button>
+</div>
+</div>
+<div class="bg-white p-12 rounded-2xl border border-outline-variant flex items-center justify-center min-h-[280px]">
+<div class="max-w-2xl w-full opacity-60 grayscale relative">
+<div class="relative w-full aspect-[4/3] border-4 border-on-surface-variant/20 rounded-sm">
+<div class="absolute inset-[10%] border-2 border-on-surface-variant/20"></div>
+<div class="absolute top-[10%] left-[10%] w-[30%] h-[40%] border-r-2 border-b-2 border-on-surface-variant/20 flex items-center justify-center font-bold text-xs uppercase text-on-surface-variant/40">Master Bedroom</div>
+<div class="absolute top-[10%] right-[10%] w-[50%] h-[60%] border-l-2 border-b-2 border-on-surface-variant/20 flex items-center justify-center font-bold text-xs uppercase text-on-surface-variant/40">Living / Dining Area</div>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold shadow-xl flex items-center gap-3">
+<span class="material-symbols-outlined">zoom_in</span>
+                                    Enlarge Floor Plan
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Similar Properties -->
+<section class="space-y-6 pt-12 pb-24 border-t border-outline-variant">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Similar Properties</h3>
+<a class="text-primary font-bold hover:underline flex items-center gap-1" href="properties.html">
+                        View all listings <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Property Card 1 -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-outline-variant/50">
+<div class="h-32 overflow-hidden relative">
+<img alt="Related Property 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvSdoOdY7et6v2Vh4zVp2o0W2fB277tl2sMNDGDldmRd5hZZYQzef3oOJi-qYIgMi0LwoSS_YWzpeOfIRbX65kKFs0V1bSSFknEcEnK3dNJSTDM4_xMQ4Kh-ZRmyS9iKSFkyyLbur9u1e5NT2QaWopPGRelBu3BYflSPwi9yRhKMbXda__f_pUz5JhKySWtBhNSO7VeGl7sIqnXqTCpR3XAH_P_HWj1ItCgrG1L2zFjUpkGtNy5qSsih2BumLB2yE4P5zO9sdAlSgy"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-on-surface px-3 py-1 rounded-full text-[10px] font-black uppercase">Lease</span>
+</div>
+<div class="p-5 space-y-3">
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">The Grand View Loft</h4>
+<p class="text-xs text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span> East End, Metropolis</p>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-outline-variant/30">
+<p class="font-black text-primary">$4,800/mo</p>
+<div class="flex gap-3 text-on-surface-variant">
+<span class="flex items-center gap-1 text-xs"><span class="material-symbols-outlined text-sm">bed</span> 2</span>
+<span class="flex items-center gap-1 text-xs"><span class="material-symbols-outlined text-sm">bathtub</span> 2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Property Card 2 -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-outline-variant/50">
+<div class="h-32 overflow-hidden relative">
+<img alt="Related Property 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuO2VZn0og5n3L8VE1ggJjbMXGFHppRQc1ieeMJh40wpidXgvZu8561N1NSkin77Fb2-DYtmOksoxfBuPuvSpX9piOKjILKGpoLcpzxl6pP5bbqTOfom06Um0yXre5IxRVxFNdpFl7SnE_Qxt57rEnBwkb3V2i7ennP_WTj152k_Zqs51AFaJU4Fqktra_FmrtvAbDOh7gW4fkO_6UkaaHPPeD4JkqMHs0iii9bNZPvA5gplUXz2dY0kP8dYaW49HAdQaspJ2DJ9_k"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-on-surface px-3 py-1 rounded-full text-[10px] font-black uppercase">For Sale</span>
+</div>
+<div class="p-5 space-y-3">
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Hilltop Modern Villa</h4>
+<p class="text-xs text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span> Emerald Heights</p>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-outline-variant/30">
+<p class="font-black text-primary">$2,100,000</p>
+<div class="flex gap-3 text-on-surface-variant">
+<span class="flex items-center gap-1 text-xs"><span class="material-symbols-outlined text-sm">bed</span> 5</span>
+<span class="flex items-center gap-1 text-xs"><span class="material-symbols-outlined text-sm">bathtub</span> 4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Property Card 3 -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-outline-variant/50">
+<div class="h-32 overflow-hidden relative">
+<img alt="Related Property 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO0FIhJ9eE5mEorrH1gIFwjoZr2j4DXvLFCTAz4T58-mHxK3h9BBgsdD4sij89rKvyLFyKTqCvqfL9_xiLgnN7cBCN94MrQg_ccqjxTNobSgRj5k67bNvv4SOp-IiyOPr7dIWLJIPmRyo810cIuF8drzF8PBKnHktGiH23-0SmuqGeezMD1FAvhe3bIlJiEmkWCbHew_3NaieF8ubtwVCSQ9uGO3xFPo1qNelkX0pmtNrkFdUNqJjnAAqx_0M4fH27r8Br88IiTjsQ"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-on-surface px-3 py-1 rounded-full text-[10px] font-black uppercase">Lease</span>
+</div>
+<div class="p-5 space-y-3">
+<div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Oceanfront Studio</h4>
+<p class="text-xs text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span> Marina Bay</p>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-outline-variant/30">
+<p class="font-black text-primary">$6,200/mo</p>
+<div class="flex gap-3 text-on-surface-variant">
+<span class="flex items-center gap-1 text-xs"><span class="material-symbols-outlined text-sm">bed</span> 1</span>
+<span class="flex items-center gap-1 text-xs"><span class="material-symbols-outlined text-sm">bathtub</span> 1</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const payBtn = document.getElementById('pay-btn');
+    if (payBtn) {
+        payBtn.addEventListener('click', function () {
+            if (typeof Razorpay === 'undefined') {
+                alert('Payment service is unavailable. Please refresh and try again.');
+                console.error('Razorpay checkout script did not load.');
+                return;
+            }
+
+            const options = {
+                key: 'rzp_test_T2iU27QOqXIdL8',
+                amount: 100, // ₹1 in paise
+                currency: 'INR',
+                name: 'Property Hunt',
+                description: 'Property Booking Payment',
+                image: 'logo.png',
+                handler: function (response) {
+                    alert('Payment Successful!');
+                    alert('Payment ID: ' + response.razorpay_payment_id);
+                    window.location.href = 'success.html?payment_id=' + response.razorpay_payment_id;
+                },
+                prefill: {
+                    name: 'Customer',
+                    email: 'customer@example.com',
+                    contact: '9999999999'
+                },
+                theme: {
+                    color: '#2563eb'
+                }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+        });
+    } else {
+        console.error('Could not find pay-btn element on property-detail page.');
+    }
+
+    if (typeof prop !== 'undefined' && prop) {
+        if (prop.documents && prop.documents.length > 0) {
+            const docsContainers = document.querySelectorAll('h4.font-bold');
+            let docsSection = null;
+            for (let i = 0; i < docsContainers.length; i++) {
+                if (docsContainers[i].textContent.includes('Property Documents')) {
+                    docsSection = docsContainers[i].parentElement.querySelector('div:last-child');
+                    break;
+                }
+            }
+
+            if (docsSection) {
+                docsSection.innerHTML = '';
+                prop.documents.forEach(doc => {
+                    const link = document.createElement('a');
+                    link.className = 'flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors group';
+                    link.href = doc.document_url;
+                    link.target = '_blank';
+                    link.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-error">picture_as_pdf</span>
+                            <span class="text-sm font-medium">${doc.document_name || 'Document'}</span>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">download</span>
+                    `;
+                    docsSection.appendChild(link);
+                });
+            }
+
+            localStorage.setItem('currentPropertyId', prop.id);
+            localStorage.setItem('currentPropertyPrice', prop.price);
+            localStorage.setItem('currentPropertyTitle', prop.title);
+            localStorage.setItem('currentPropertyImage', prop.images && prop.images[0] ? prop.images[0] : '');
+        }
+    }
+
+    const addToCartBtn = Array.from(document.querySelectorAll('button')).find(btn =>
+        btn.textContent.trim().toLowerCase().includes('add to cart')
+    );
+
+    if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', function () {
+            const propertyId = localStorage.getItem('currentPropertyId');
+            const propertyTitle = localStorage.getItem('currentPropertyTitle');
+            const propertyPrice = localStorage.getItem('currentPropertyPrice');
+            const propertyImage = localStorage.getItem('currentPropertyImage');
+
+            if (propertyId && propertyTitle && propertyPrice) {
+                addPropertyToCart({
+                    id: propertyId,
+                    title: propertyTitle,
+                    price: Number(propertyPrice),
+                    image: propertyImage,
+                    quantity: 1
+                });
+            } else {
+                console.warn('Cannot add property to cart because property details are missing.');
+            }
+        });
+    }
+
+    document.querySelectorAll('button, a').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            // Micro-interactions if needed
+        });
+    });
+});
+</script>
+</body></html>

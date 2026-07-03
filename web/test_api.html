@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            try {
+                console.log('Fetching property with ID: 1');
+                const response = await fetch('backend/api_properties.php?id=1');
+                
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    console.error('API returned status:', response.status);
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const text = await response.text();
+                console.log('Response text:', text.substring(0, 500));
+                
+                const data = JSON.parse(text);
+                console.log('Parsed data:', data);
+
+                if (data.success && data.property) {
+                    console.log('Property loaded successfully');
+                    document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(data.property, null, 2) + '</pre>';
+                } else {
+                    console.error('Failed to fetch property:', data.message || 'No success flag');
+                    document.getElementById('result').innerHTML = '<p>Error: ' + (data.message || 'Unknown error') + '</p>';
+                }
+            } catch (error) {
+                console.error('Error fetching property:', error);
+                console.error('Stack:', error.stack);
+                document.getElementById('result').innerHTML = '<p>Error: ' + error.message + '</p>';
+            }
+        }
+        
+        testAPI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Hunt - System Status</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .status-section {
+            margin: 30px 0;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background: #f5f5f5;
+            border-left: 4px solid #ddd;
+        }
+        
+        .status-item.success {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+        
+        .status-item.warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+        
+        .status-item.error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+        
+        .status-icon {
+            font-size: 20px;
+            margin-right: 15px;
+            min-width: 24px;
+        }
+        
+        .status-content {
+            flex: 1;
+        }
+        
+        .status-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .status-detail {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #ccc;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #1565c0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Property Hunt</h1>
+        <p class="subtitle">System Status Check</p>
+        
+        <div class="status-section" id="status-container">
+            <div class="status-item">
+                <div class="loading"></div>
+                <div class="status-content">
+                    <div class="status-label">Checking system status...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box" id="info-message"></div>
+        
+        <div class="button-group" id="button-group">
+            <button class="btn-secondary" onclick="location.reload()">Refresh</button>
+        </div>
+    </div>
+
+    <script>
+        async function checkStatus() {
+            const statusContainer = document.getElementById('status-container');
+            const infoMessage = document.getElementById('info-message');
+            const buttonGroup = document.getElementById('button-group');
+            
+            let allGood = true;
+            const statuses = [];
+            
+            // Check PHP
+            statuses.push({
+                label: 'PHP Server',
+                detail: 'Running on ' + window.location.host,
+                status: 'success',
+                icon: '✓'
+            });
+            
+            // Check Database Connection
+            try {
+                const response = await fetch('backend/setup.php');
+                const data = await response.json();
+                
+                if (data.success && data.tables) {
+                    const tableCount = Object.values(data.tables).filter(v => v).length;
+                    statuses.push({
+                        label: 'Database',
+                        detail: `Connected - ${tableCount}/12 tables created`,
+                        status: tableCount === 12 ? 'success' : 'warning',
+                        icon: tableCount === 12 ? '✓' : '!'
+                    });
+                    
+                    if (tableCount !== 12) {
+                        allGood = false;
+                    }
+                } else {
+                    statuses.push({
+                        label: 'Database',
+                        detail: 'Connection failed - ' + (data.message || 'Unknown error'),
+                        status: 'error',
+                        icon: '✗'
+                    });
+                    allGood = false;
+                }
+            } catch (error) {
+                statuses.push({
+                    label: 'Database',
+                    detail: 'Cannot connect - MySQL might not be running',
+                    status: 'error',
+                    icon: '✗'
+                });
+                allGood = false;
+            }
+            
+            // Check API
+            try {
+                const response = await fetch('backend/api_properties.php?limit=1');
+                if (response.ok) {
+                    statuses.push({
+                        label: 'API Endpoints',
+                        detail: 'All API endpoints are responding',
+                        status: 'success',
+                        icon: '✓'
+                    });
+                } else {
+                    throw new Error('API returned error');
+                }
+            } catch (error) {
+                statuses.push({
+                    label: 'API Endpoints',
+                    detail: 'Using mock data fallback',
+                    status: 'warning',
+                    icon: '!'
+                });
+            }
+            
+            // Render statuses
+            statusContainer.innerHTML = '';
+            statuses.forEach(s => {
+                const item = document.createElement('div');
+                item.className = `status-item ${s.status}`;
+                item.innerHTML = `
+                    <div class="status-icon">${s.icon}</div>
+                    <div class="status-content">
+                        <div class="status-label">${s.label}</div>
+                        <div class="status-detail">${s.detail}</div>
+                    </div>
+                `;
+                statusContainer.appendChild(item);
+            });
+            
+            // Show appropriate message
+            if (allGood) {
+                infoMessage.innerHTML = '✓ <strong>All systems operational!</strong> Your website is ready to use.';
+                infoMessage.style.background = '#e8f5e9';
+                infoMessage.style.borderColor = '#4caf50';
+                infoMessage.style.color = '#2e7d32';
+                buttonGroup.innerHTML = `
+                    <a href="index.html" class="btn-primary">Go to Homepage</a>
+                    <a href="properties.html" class="btn-secondary">View Properties</a>
+                `;
+            } else {
+                infoMessage.innerHTML = '⚠️ <strong>System check incomplete:</strong> Please ensure MySQL is running. You can manually set up the database by running: <code style="background: #fff; padding: 2px 6px; border-radius: 3px;">php backend/setup.php</code>';
+                buttonGroup.innerHTML = `
+                    <button class="btn-primary" onclick="setupDatabase()">Setup Database Now</button>
+                    <button class="btn-secondary" onclick="location.reload()">Refresh</button>
+                `;
+            }
+        }
+        
+        async function setupDatabase() {
+            alert('Attempting to set up database...');
+            try {
+                const response = await fetch('backend/setup.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Database setup successful!\n\n' + data.message);
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    alert('✗ Database setup failed:\n\n' + data.message);
+                }
+            } catch (error) {
+                alert('✗ Error during setup:\n\n' + error.message);
+            }
+        }
+        
+        // Check status when page loads
+        window.addEventListener('load', checkStatus);
+        
+        // Also check periodically
+        setInterval(checkStatus, 30000);
+    </script>
+</body>
+</html>

@@ -18,6 +18,10 @@ if (empty($email) || empty($password)) {
 }
 
 try {
+    if (!isset($conn) || !($conn instanceof mysqli)) {
+        throw new Exception('Database connection not initialized');
+    }
+
     // Query admin_users table
     $query = "SELECT id, username, email, password FROM admin_users WHERE (email = ? OR username = ?)";
     $stmt = $conn->prepare($query);
@@ -92,5 +96,7 @@ try {
     ]);
 }
 
-$conn->close();
+if (isset($conn) && $conn instanceof mysqli) {
+    $conn->close();
+}
 ?>
