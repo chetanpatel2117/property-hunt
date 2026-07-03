@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Checkout - Property Hunt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "primary-dark": "#0e45b5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e2736",
+                        "border-color": "#e5e7eb",
+                        "text-main": "#111318",
+                        "text-sub": "#6b7280",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    animation: {
+                        fadeIn: "fadeIn 0.6s ease-in",
+                        slideUp: "slideUp 0.6s ease-out",
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: "Public Sans", sans-serif; }
+    </style>
+    <script src="js/animations.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden font-display">
+
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-[#2a3140] bg-white dark:bg-background-dark px-10 py-3">
+    <a href="index.html" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+        <div class="text-primary size-8 flex items-center justify-center">
+            <span class="material-symbols-outlined !text-[32px]">real_estate_agent</span>
+        </div>
+        <h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">property hunt</h2>
+    </a>
+    <div class="flex flex-1 justify-end gap-8">
+        <div class="hidden md:flex items-center gap-9">
+            <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="buy.html">Buy</a>
+            <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="properties.html">Properties</a>
+            <a class="text-primary font-medium text-sm leading-normal" href="cart.html">Cart</a>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1">
+    <!-- Page Title -->
+    <div class="bg-gradient-to-br from-primary/10 to-primary/5 py-12 border-b border-[#f0f2f4] dark:border-[#2a3140]">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+            <h1 class="text-4xl md:text-5xl font-black text-[#111318] dark:text-white mb-2">Checkout</h1>
+            <p class="text-gray-600 dark:text-gray-300">Complete your property purchase</p>
+        </div>
+    </div>
+
+    <!-- Checkout Content -->
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-12">
+        <!-- Progress Steps -->
+        <div class="mb-12 flex items-center justify-center gap-4 md:gap-8" id="checkoutProgress">
+            <div class="flex flex-col items-center gap-2" data-step="billing">
+                <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">1</div>
+                <span class="text-sm font-semibold">Billing</span>
+            </div>
+            <div class="w-8 md:w-16 h-1 bg-gray-300 dark:bg-gray-700"></div>
+            <div class="flex flex-col items-center gap-2" data-step="documentation">
+                <div class="w-10 h-10 rounded-full bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-400 flex items-center justify-center font-bold">2</div>
+                <span class="text-sm font-semibold text-gray-500">Documentation</span>
+            </div>
+            <div class="w-8 md:w-16 h-1 bg-gray-300 dark:bg-gray-700"></div>
+            <div class="flex flex-col items-center gap-2" data-step="payment">
+                <div class="w-10 h-10 rounded-full bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-400 flex items-center justify-center font-bold">3</div>
+                <span class="text-sm font-semibold text-gray-500">Payment</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Checkout Form -->
+            <div class="lg:col-span-2">
+                <!-- Billing Step -->
+                <div id="billingStep" class="step-section">
+                    <div class="bg-white dark:bg-[#1e2736] rounded-lg border border-[#f0f2f4] dark:border-[#2a3140] p-6 mb-6">
+                        <h2 class="text-2xl font-bold mb-6 text-[#111318] dark:text-white flex items-center gap-2">
+                            <span class="material-symbols-outlined">person</span>
+                            Billing Information
+                        </h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" id="firstName" placeholder="First Name" minlength="2" maxlength="50"
+                                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            <input type="text" id="lastName" placeholder="Last Name" minlength="2" maxlength="50"
+                                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            <input type="email" id="email" placeholder="Email" 
+                                   class="col-span-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            <input type="tel" id="phone" placeholder="Phone Number" pattern="[0-9]{10}" maxlength="10"
+                                   class="col-span-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            <textarea id="address" placeholder="Street Address" rows="2" minlength="5" maxlength="255"
+                                      class="col-span-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all resize-none"></textarea>
+                            <input type="text" id="city" placeholder="City" minlength="2" maxlength="50"
+                                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            <input type="text" id="state" placeholder="State" minlength="2" maxlength="50"
+                                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            <input type="text" id="zipCode" placeholder="ZIP Code" pattern="[0-9]{5,6}" maxlength="6"
+                                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 justify-end mt-6">
+                            <button onclick="window.location.href='cart.html'" class="w-full sm:w-auto bg-white text-primary border border-primary px-4 py-3 rounded-lg font-bold transition-colors hover:bg-primary hover:text-white">
+                                Back to Cart
+                            </button>
+                            <button onclick="handleBillingNext()" class="w-full sm:w-auto bg-primary hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-bold transition-colors">
+                                Continue to Documentation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documentation Step -->
+                <div id="documentationStep" class="step-section hidden">
+                    <div class="bg-white dark:bg-[#1e2736] rounded-lg border border-[#f0f2f4] dark:border-[#2a3140] p-6 mb-6">
+                        <h2 class="text-2xl font-bold mb-6 text-[#111318] dark:text-white flex items-center gap-2">
+                            <span class="material-symbols-outlined">description</span>
+                            Documentation
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">Please review all property documents and confirm that all details are correct before proceeding to payment.</p>
+                        <div class="rounded-lg border border-gray-200 dark:border-gray-700 p-5 bg-gray-50 dark:bg-[#111827] mb-6">
+                            <h3 class="font-semibold mb-3 text-[#111318] dark:text-white">Property Documentation</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Upload the documents needed to verify the property and proceed to payment.</p>
+                            <ul class="list-disc list-inside mt-4 text-gray-600 dark:text-gray-400 space-y-2">
+                                <li>Property agreement copy</li>
+                                <li>Ownership verification</li>
+                                <li>Payment terms and disclosures</li>
+                            </ul>
+                            <label class="mt-6 block text-sm font-medium text-[#111318] dark:text-white">Upload documents</label>
+                            <input id="documentUpload" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"
+                                   class="mt-3 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#101622] text-[#111318] dark:text-white px-4 py-2 focus:ring-2 focus:ring-primary outline-none" />
+                            <div id="documentUploadList" class="mt-4 text-sm text-gray-600 dark:text-gray-400"></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="documentationConfirm" class="mt-1 h-5 w-5 accent-primary rounded" />
+                            <label for="documentationConfirm" class="text-gray-700 dark:text-gray-300">I have reviewed the documentation and agree to proceed to payment.</label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-between">
+                        <button onclick="goToStep('billing')" class="w-full sm:w-auto bg-white text-primary border border-primary px-4 py-3 rounded-lg font-bold transition-colors hover:bg-primary hover:text-white">
+                            Back to Billing
+                        </button>
+                        <button onclick="handleDocumentationNext()" class="w-full sm:w-auto bg-primary hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-bold transition-colors">
+                            Proceed to Payment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Step -->
+                <div id="paymentStep" class="step-section hidden">
+                    <div class="bg-white dark:bg-[#1e2736] rounded-lg border border-[#f0f2f4] dark:border-[#2a3140] p-6">
+                        <h2 class="text-2xl font-bold mb-6 text-[#111318] dark:text-white flex items-center gap-2">
+                            <span class="material-symbols-outlined">payment</span>
+                            Payment Method
+                        </h2>
+                        
+                        <div class="space-y-4">
+                            <label class="flex items-center gap-3 p-4 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-[#101622] transition-colors">
+                                <input type="radio" name="payment" value="card" checked class="w-4 h-4 accent-primary" />
+                                <span class="material-symbols-outlined">credit_card</span>
+                                <span class="font-semibold">Credit/Debit Card</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-[#101622] transition-colors">
+                                <input type="radio" name="payment" value="upi" class="w-4 h-4 accent-primary" />
+                                <span class="material-symbols-outlined">phone_iphone</span>
+                                <span class="font-semibold">UPI</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-[#101622] transition-colors">
+                                <input type="radio" name="payment" value="bank" class="w-4 h-4 accent-primary" />
+                                <span class="material-symbols-outlined">account_balance</span>
+                                <span class="font-semibold">Bank Transfer</span>
+                            </label>
+                        </div>
+
+                        <div class="mt-6 space-y-4" id="cardPayment">
+                            <input type="text" id="cardName" placeholder="Cardholder Name" minlength="3" maxlength="100"
+                                   class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" pattern="[0-9 ]{16,19}" maxlength="19"
+                                   class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" pattern="\d{2}/\d{2}" maxlength="5"
+                                       class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                                <input type="text" id="cardCVV" placeholder="CVV" pattern="[0-9]{3,4}" maxlength="4"
+                                       class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-4 hidden" id="upiPayment">
+                            <div class="text-center p-6 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+                                <div id="upiQRContainer" class="hidden">
+                                    <h3 class="text-lg font-semibold mb-4 text-[#111318] dark:text-white">Scan QR Code to Pay</h3>
+                                    <div class="flex justify-center mb-4">
+                                        <div id="upiQRCode" class="w-48 h-48 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-4xl text-gray-400">qr_code</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                                        <p>Amount: <span id="upiAmount" class="font-bold text-primary">₹0</span></p>
+                                        <p>UPI ID: <span class="font-mono">chetanpatel171005@oksbi</span></p>
+                                        <p>Transaction ID: <span class="font-mono" id="upiTransactionId"></span></p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div id="upiTimer" class="text-2xl font-bold text-red-500 mb-2">05:00</div>
+                                        <p class="text-sm text-gray-500">Complete payment within 5 minutes</p>
+                                    </div>
+                                    <div class="mt-4 flex gap-2 justify-center">
+                                        <button id="upiRefreshBtn" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm">
+                                            <span class="material-symbols-outlined text-sm mr-1">refresh</span>
+                                            Refresh QR
+                                        </button>
+                                        <button id="upiVerifyBtn" class="px-4 py-2 bg-primary hover:bg-blue-700 text-white rounded-lg transition-colors text-sm">
+                                            <span class="material-symbols-outlined text-sm mr-1">check_circle</span>
+                                            Verify Payment
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="upiInstructions">
+                                    <span class="material-symbols-outlined text-6xl text-gray-400 mb-4 block">phone_iphone</span>
+                                    <h3 class="text-lg font-semibold mb-2 text-[#111318] dark:text-white">UPI Payment</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Click "Complete Purchase" to generate QR code</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-4 hidden" id="bankPayment">
+                            <div class="p-6 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+                                <h3 class="text-lg font-semibold mb-4 text-[#111318] dark:text-white">Bank Transfer Details</h3>
+                                <p class="text-gray-600 dark:text-gray-400 mb-6">Please transfer the exact amount to the following account. Include your order number in the payment reference.</p>
+                                
+                                <div class="bg-gray-50 dark:bg-[#101622] p-4 rounded-lg space-y-3">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Bank Name</label>
+                                            <p class="text-[#111318] dark:text-white font-mono">State Bank of India</p>
+                                        </div>
+                                        <div>
+                                            <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Account Name</label>
+                                            <p class="text-[#111318] dark:text-white font-mono">Property Hunt Pvt Ltd</p>
+                                        </div>
+                                        <div>
+                                            <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Account Number</label>
+                                            <p class="text-[#111318] dark:text-white font-mono">123456789012</p>
+                                        </div>
+                                        <div>
+                                            <label class="text-sm font-medium text-gray-700 dark:text-gray-300">IFSC Code</label>
+                                            <p class="text-[#111318] dark:text-white font-mono">SBIN0001234</p>
+                                        </div>
+                                        <div>
+                                            <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Branch</label>
+                                            <p class="text-[#111318] dark:text-white font-mono">Connaught Place, New Delhi</p>
+                                        </div>
+                                        <div>
+                                            <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Amount to Transfer</label>
+                                            <p class="text-primary font-bold font-mono" id="bankAmount">₹0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                    <div class="flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-blue-500">info</span>
+                                        <div>
+                                            <h4 class="font-semibold text-blue-800 dark:text-blue-200">Important Instructions</h4>
+                                            <ul class="text-sm text-blue-700 dark:text-blue-300 mt-2 space-y-1">
+                                                <li>• Transfer the exact amount shown above</li>
+                                                <li>• Include your order number in the payment remarks</li>
+                                                <li>• Payment processing may take 1-2 business days</li>
+                                                <li>• You will receive a confirmation email once payment is verified</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 flex items-center gap-3">
+                                    <input type="checkbox" id="bankTransferConfirm" class="w-4 h-4 accent-primary rounded" />
+                                    <label for="bankTransferConfirm" class="text-gray-700 dark:text-gray-300 text-sm">
+                                        I have transferred the payment to the above account details
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex justify-start">
+                            <button onclick="goToStep('documentation')" class="bg-white text-primary border border-primary px-4 py-3 rounded-lg font-bold transition-colors hover:bg-primary hover:text-white">
+                                Back to Documentation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white dark:bg-[#1e2736] rounded-lg border border-[#f0f2f4] dark:border-[#2a3140] p-6 sticky top-24">
+                    <h3 class="text-xl font-bold mb-4 text-[#111318] dark:text-white">Order Summary</h3>
+                    
+                    <div id="checkoutItems" class="space-y-3 mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+                        <!-- Items will be loaded here -->
+                    </div>
+                    
+                    <div class="space-y-3 mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+                        <div class="flex justify-between text-gray-600 dark:text-gray-400">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 dark:text-gray-400">
+                            <span>Tax (5%):</span>
+                            <span id="tax">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 dark:text-gray-400">
+                            <span>Shipping:</span>
+                            <span>Free</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-[#111318] dark:text-white">Total:</span>
+                            <span class="text-2xl font-bold text-primary" id="totalAmount">₹0</span>
+                        </div>
+                    </div>
+                    
+                    <button id="completePurchaseBtn" onclick="processPayment()" class="w-full hidden bg-primary hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-bold transition-colors mb-3">
+                        <span class="material-symbols-outlined inline mr-2">check_circle</span>
+                        Complete Purchase
+                    </button>
+                    <button onclick="window.location.href='cart.html'" class="w-full text-primary hover:bg-primary hover:text-white border border-primary px-4 py-3 rounded-lg font-bold transition-colors">
+                        Back to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#f0f2f4] dark:bg-[#1a2230] border-t border-[#e0e2e4] dark:border-[#2a3140] mt-16">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-12">
+        <p class="text-sm text-gray-600 dark:text-gray-400">© 2026 Property Hunt. All rights reserved.</p>
+    </div>
+</footer>
+
+</div>
+
+<script>
+// Load cart items on checkout page
+let cartCheckout = [];
+
+function loadCheckoutItems() {
+    const container = document.getElementById('checkoutItems');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    // First load cart from database
+    const userEmail = localStorage.getItem('userEmail');
+    if (!userEmail) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    fetch(`backend/api_cart.php?action=get&user_email=${encodeURIComponent(userEmail)}`)
+    .then(response => response.json())
+    .then(data => {
+        if (data.success && data.items) {
+            cartCheckout = data.items; // Store for later use
+            data.items.forEach(item => {
+                const priceStr = item.price.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-start border-b border-gray-200 dark:border-gray-700 pb-3 mb-3 last:border-0 last:pb-0 last:mb-0';
+                div.innerHTML = `
+                    <div>
+                        <p class="font-semibold text-sm text-[#111318] dark:text-white">${item.title}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">${item.city}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Qty: ${item.quantity}</p>
+                    </div>
+                    <span class="font-bold text-primary">${priceStr}</span>
+                `;
+                container.appendChild(div);
+            });
+            updateCheckoutSummary();
+        }
+    })
+    .catch(error => {
+        console.error('Error loading cart:', error);
+    });
+}
+
+// Update order summary
+function updateCheckoutSummary() {
+    const userEmail = localStorage.getItem('userEmail');
+    
+    if (!userEmail) return;
+    
+    // Get cart total from API
+    fetch(`backend/api_cart.php?action=get&user_email=${encodeURIComponent(userEmail)}`)
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const total = data.total_price;
+            const tax = Math.round(total * 0.05);
+            const finalTotal = total + tax;
+            
+            document.getElementById('subtotal').textContent = total.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+            document.getElementById('tax').textContent = tax.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+            document.getElementById('totalAmount').textContent = finalTotal.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+            
+            // Update bank transfer amount if bank payment is selected
+            const bankAmountElement = document.getElementById('bankAmount');
+            if (bankAmountElement) {
+                bankAmountElement.textContent = finalTotal.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+
+let currentCheckoutStep = 'billing';
+
+function initCheckoutWizard() {
+    goToStep('billing');
+}
+
+function goToStep(step) {
+    currentCheckoutStep = step;
+    const sections = ['billing', 'documentation', 'payment'];
+    sections.forEach(name => {
+        const section = document.getElementById(`${name}Step`);
+        if (section) {
+            section.classList.toggle('hidden', name !== step);
+        }
+    });
+
+    document.querySelectorAll('#checkoutProgress [data-step]').forEach(item => {
+        const dot = item.querySelector('div');
+        const label = item.querySelector('span');
+        if (item.dataset.step === step) {
+            dot.classList.add('bg-primary', 'text-white');
+            dot.classList.remove('bg-gray-300', 'dark:bg-gray-700', 'text-gray-600', 'dark:text-gray-400');
+            label.classList.remove('text-gray-500');
+            label.classList.add('text-[#111318]', 'dark:text-white');
+        } else {
+            dot.classList.remove('bg-primary', 'text-white');
+            dot.classList.add('bg-gray-300', 'dark:bg-gray-700', 'text-gray-600', 'dark:text-gray-400');
+            label.classList.add('text-gray-500');
+            label.classList.remove('text-[#111318]', 'dark:text-white');
+        }
+    });
+
+    const completeBtn = document.getElementById('completePurchaseBtn');
+    if (completeBtn) {
+        completeBtn.classList.toggle('hidden', step !== 'payment');
+    }
+
+    if (step === 'payment') {
+        updateCheckoutSummary();
+    }
+}
+
+function validateBillingDetails() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const state = document.getElementById('state').value.trim();
+    const zipCode = document.getElementById('zipCode').value.trim();
+
+    if (!firstName || !lastName || !email || !phone || !address || !city || !state || !zipCode) {
+        showNotification('❗ Please fill in all billing details', 'error');
+        return false;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showNotification('❗ Please enter a valid email address', 'error');
+        return false;
+    }
+
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length !== 10) {
+        showNotification('❗ Phone number must be 10 digits', 'error');
+        return false;
+    }
+
+    const zipDigits = zipCode.replace(/\s/g, '');
+    if (!/^\d{5,6}$/.test(zipDigits)) {
+        showNotification('❗ ZIP code must be 5-6 digits', 'error');
+        return false;
+    }
+
+    return true;
+}
+
+function updateDocumentUploadList() {
+    const input = document.getElementById('documentUpload');
+    const list = document.getElementById('documentUploadList');
+    if (!list) return;
+
+    list.innerHTML = '';
+    if (!input || !input.files || input.files.length === 0) {
+        list.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">No documents uploaded yet.</p>';
+        return;
+    }
+
+    const items = Array.from(input.files).map(file => `
+        <li class="py-1 border-b border-gray-200 dark:border-gray-700 last:border-0">${file.name} <span class="text-xs text-gray-400">(${(file.size / 1024 / 1024).toFixed(2)} MB)</span></li>
+    `);
+    list.innerHTML = `<ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">${items.join('')}</ul>`;
+}
+
+function appendDocumentationFiles(formData) {
+    const input = document.getElementById('documentUpload');
+    if (!input || !input.files) return;
+
+    const fileNames = [];
+    Array.from(input.files).forEach(file => {
+        formData.append('documents[]', file);
+        fileNames.push(file.name);
+    });
+
+    if (fileNames.length > 0) {
+        formData.append('documentation_file_names', JSON.stringify(fileNames));
+    }
+}
+
+function handleBillingNext() {
+    if (validateBillingDetails()) {
+        goToStep('documentation');
+    }
+}
+
+function handleDocumentationNext() {
+    const docsConfirmed = document.getElementById('documentationConfirm');
+    const uploadInput = document.getElementById('documentUpload');
+
+    if (!uploadInput || !uploadInput.files || uploadInput.files.length === 0) {
+        showNotification('❗ Please upload at least one document before payment', 'error');
+        return;
+    }
+
+    if (!docsConfirmed || !docsConfirmed.checked) {
+        showNotification('❗ Please confirm documentation before payment', 'error');
+        return;
+    }
+
+    goToStep('payment');
+}
+
+// Process payment
+function processPayment() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const state = document.getElementById('state').value.trim();
+    const zipCode = document.getElementById('zipCode').value.trim();
+    
+    // Get user email from localStorage
+    const userEmail = localStorage.getItem('userEmail');
+    if (!userEmail) {
+        showNotification('❗ User not authenticated', 'error');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    if (currentCheckoutStep !== 'payment') {
+        showNotification('❗ Please complete the documentation step first', 'error');
+        return;
+    }
+    
+    // Validate all billing fields are filled
+    if (!firstName || !lastName || !email || !phone || !address || !city || !state || !zipCode) {
+        showNotification('❗ Please fill in all billing details', 'error');
+        return;
+    }
+    
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showNotification('❗ Please enter a valid email address', 'error');
+        return;
+    }
+    
+    // Validate phone (10 digits)
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length !== 10) {
+        showNotification('❗ Phone number must be 10 digits', 'error');
+        return;
+    }
+    
+    // Validate ZIP code (5-6 digits)
+    const zipDigits = zipCode.replace(/\s/g, '');
+    if (!/^\d{5,6}$/.test(zipDigits)) {
+        showNotification('❗ ZIP code must be 5-6 digits', 'error');
+        return;
+    }
+    
+    // Validate payment method
+    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+    
+    if (paymentMethod === 'card') {
+        const cardName = document.getElementById('cardName').value.trim();
+        const cardNumber = document.getElementById('cardNumber').value.trim();
+        const cardExpiry = document.getElementById('cardExpiry').value.trim();
+        const cardCVV = document.getElementById('cardCVV').value.trim();
+        
+        // Validate all card fields
+        if (!cardName || !cardNumber || !cardExpiry || !cardCVV) {
+            showNotification('❗ Please enter all card details', 'error');
+            return;
+        }
+        
+        // Validate card name
+        if (cardName.length < 3 || cardName.length > 100) {
+            showNotification('❗ Cardholder name must be 3-100 characters', 'error');
+            return;
+        }
+        
+        // Validate card number (16 digits, Luhn algorithm)
+        const cardDigits = cardNumber.replace(/\D/g, '');
+        if (cardDigits.length !== 16) {
+            showNotification('❗ Card number must be 16 digits', 'error');
+            return;
+        }
+        
+        // Simple Luhn check
+        let sum = 0;
+        let even = false;
+        for (let i = cardDigits.length - 1; i >= 0; i--) {
+            let digit = parseInt(cardDigits[i], 10);
+            if (even) {
+                digit *= 2;
+                if (digit > 9) digit -= 9;
+            }
+            sum += digit;
+            even = !even;
+        }
+        if (sum % 10 !== 0) {
+            showNotification('❗ Invalid card number', 'error');
+            return;
+        }
+        
+        // Validate expiry (MM/YY format, not expired)
+        const expiryParts = cardExpiry.split('/');
+        if (expiryParts.length !== 2) {
+            showNotification('❗ Expiry must be in MM/YY format', 'error');
+            return;
+        }
+        const expMonth = parseInt(expiryParts[0], 10);
+        const expYear = parseInt(expiryParts[1], 10);
+        
+        if (expMonth < 1 || expMonth > 12) {
+            showNotification('❗ Invalid expiry month (01-12)', 'error');
+            return;
+        }
+        
+        const now = new Date();
+        const currentYear = now.getFullYear() % 100;
+        const currentMonth = now.getMonth() + 1;
+        
+        if (expYear < currentYear || (expYear === currentYear && expMonth < currentMonth)) {
+            showNotification('❗ Card has expired', 'error');
+            return;
+        }
+        
+        // Validate CVV (3-4 digits)
+        const cvvDigits = cardCVV.replace(/\D/g, '');
+        if (cvvDigits.length < 3 || cvvDigits.length > 4) {
+            showNotification('❗ CVV must be 3-4 digits', 'error');
+            return;
+        }
+        
+        // Process card payment
+        processCardPayment(firstName, lastName, email, phoneDigits, address, city, state, zipDigits, cartCheckout, userEmail);
+        
+    } else if (paymentMethod === 'upi') {
+        // Show UPI QR code and start timer
+        showUPIQRCode(cartCheckout, userEmail, firstName, lastName, email, phoneDigits, address, city, state, zipDigits);
+    } else if (paymentMethod === 'bank') {
+        // Validate bank transfer confirmation
+        const bankConfirm = document.getElementById('bankTransferConfirm');
+        if (!bankConfirm || !bankConfirm.checked) {
+            showNotification('❗ Please confirm that you have transferred the payment', 'error');
+            return;
+        }
+        
+        // Process bank transfer payment
+        processBankPayment(firstName, lastName, email, phoneDigits, address, city, state, zipDigits, cartCheckout, userEmail);
+    }
+}
+
+// Process card payment
+function processCardPayment(firstName, lastName, email, phoneDigits, address, city, state, zipDigits, cartCheckout, userEmail) {
+    if (cartCheckout.length === 0) {
+        showNotification('❗ Your cart is empty', 'error');
+        return;
+    }
+    
+    // Prepare order data
+    const total = cartCheckout.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const tax = Math.round(total * 0.05);
+    
+    // Convert cart items to order format
+    const cartItems = cartCheckout.map(item => ({
+        property_id: item.property_id,
+        title: item.title,
+        city: item.city,
+        quantity: item.quantity,
+        price: item.price
+    }));
+    
+    // Show loading state
+    const submitBtn = document.querySelector('button[onclick="processPayment()"]');
+    const originalText = submitBtn ? submitBtn.textContent : 'Complete Purchase';
+    const originalState = submitBtn ? { disabled: submitBtn.disabled, opacity: submitBtn.style.opacity } : {};
+    
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Processing...';
+        submitBtn.style.opacity = '0.6';
+    }
+    
+    showNotification('⏳ Processing your order...', 'info');
+    
+    // Create FormData for file upload compatibility
+    const formData = new FormData();
+    formData.append('action', 'create');
+    formData.append('user_email', userEmail);
+    formData.append('total_amount', total + tax);
+    formData.append('tax_amount', tax);
+    formData.append('payment_method', 'card');
+    formData.append('billing_name', firstName + ' ' + lastName);
+    formData.append('billing_email', email);
+    formData.append('billing_phone', phoneDigits);
+    formData.append('billing_address', address);
+    formData.append('billing_city', city);
+    formData.append('billing_state', state);
+    formData.append('billing_zip', zipDigits);
+    formData.append('cart_items', JSON.stringify(cartItems));
+    appendDocumentationFiles(formData);
+    
+    // Send order to server
+    fetch('backend/api_orders.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (submitBtn) {
+            submitBtn.disabled = originalState.disabled || false;
+            submitBtn.textContent = originalText;
+            submitBtn.style.opacity = originalState.opacity || '1';
+        }
+        
+        if (data.success) {
+            showNotification('✅ Order placed successfully!', 'success');
+            
+            // Clear cart and redirect
+            setTimeout(() => {
+                clearCart();
+                window.location.href = 'success.html?order=' + data.order_number;
+            }, 1500);
+        } else {
+            showNotification('❗ ' + (data.error || 'Payment failed'), 'error');
+        }
+    })
+    .catch(error => {
+        if (submitBtn) {
+            submitBtn.disabled = originalState.disabled || false;
+            submitBtn.textContent = originalText;
+            submitBtn.style.opacity = originalState.opacity || '1';
+        }
+        
+        console.error('Error:', error);
+        showNotification('❗ Network error. Please try again.', 'error');
+    });
+}
+
+// Process bank transfer payment
+function processBankPayment(firstName, lastName, email, phoneDigits, address, city, state, zipDigits, cartCheckout, userEmail) {
+    if (cartCheckout.length === 0) {
+        showNotification('❗ Your cart is empty', 'error');
+        return;
+    }
+    
+    // Prepare order data
+    const total = cartCheckout.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const tax = Math.round(total * 0.05);
+    
+    // Convert cart items to order format
+    const cartItems = cartCheckout.map(item => ({
+        property_id: item.property_id,
+        title: item.title,
+        city: item.city,
+        quantity: item.quantity,
+        price: item.price
+    }));
+    
+    // Show loading state
+    const submitBtn = document.querySelector('button[onclick="processPayment()"]');
+    const originalText = submitBtn ? submitBtn.textContent : 'Complete Purchase';
+    const originalState = submitBtn ? { disabled: submitBtn.disabled, opacity: submitBtn.style.opacity } : {};
+    
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Processing...';
+        submitBtn.style.opacity = '0.6';
+    }
+    
+    showNotification('⏳ Processing your bank transfer order...', 'info');
+    
+    // Create FormData for file upload compatibility
+    const formData = new FormData();
+    formData.append('action', 'create');
+    formData.append('user_email', userEmail);
+    formData.append('total_amount', total + tax);
+    formData.append('tax_amount', tax);
+    formData.append('payment_method', 'bank');
+    formData.append('payment_status', 'unpaid'); // Bank transfers start as unpaid
+    formData.append('billing_name', firstName + ' ' + lastName);
+    formData.append('billing_email', email);
+    formData.append('billing_phone', phoneDigits);
+    formData.append('billing_address', address);
+    formData.append('billing_city', city);
+    formData.append('billing_state', state);
+    formData.append('billing_zip', zipDigits);
+    formData.append('cart_items', JSON.stringify(cartItems));
+    appendDocumentationFiles(formData);
+    
+    // Send order to server
+    fetch('backend/api_orders.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (submitBtn) {
+            submitBtn.disabled = originalState.disabled || false;
+            submitBtn.textContent = originalText;
+            submitBtn.style.opacity = originalState.opacity || '1';
+        }
+        
+        if (data.success) {
+            showNotification('✅ Order placed successfully! Please complete the bank transfer within 24 hours.', 'success');
+            
+            // Clear cart and redirect
+            setTimeout(() => {
+                clearCart();
+                window.location.href = 'success.html?order=' + data.order_number + '&payment=bank';
+            }, 1500);
+        } else {
+            showNotification('❗ ' + (data.error || 'Order failed'), 'error');
+        }
+    })
+    .catch(error => {
+        if (submitBtn) {
+            submitBtn.disabled = originalState.disabled || false;
+            submitBtn.textContent = originalText;
+            submitBtn.style.opacity = originalState.opacity || '1';
+        }
+        
+        console.error('Error:', error);
+        showNotification('❗ Network error. Please try again.', 'error');
+    });
+}
+
+// Show UPI QR code and start timer
+function showUPIQRCode(cartCheckout, userEmail, firstName, lastName, email, phoneDigits, address, city, state, zipDigits) {
+    if (cartCheckout.length === 0) {
+        showNotification('❗ Your cart is empty', 'error');
+        return;
+    }
+    
+    // Calculate total amount
+    const total = cartCheckout.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const tax = Math.round(total * 0.05);
+    const finalTotal = total + tax;
+    
+    // Update UPI amount display
+    document.getElementById('upiAmount').textContent = finalTotal.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+    
+    // Show QR code container and hide instructions
+    document.getElementById('upiInstructions').classList.add('hidden');
+    document.getElementById('upiQRContainer').classList.remove('hidden');
+    
+    // Generate QR code (placeholder - in real implementation, you'd generate actual UPI QR)
+    generateUPIQRCode(finalTotal);
+    
+    // Start 5-minute countdown
+    startUPITimer(finalTotal, cartCheckout, userEmail, firstName, lastName, email, phoneDigits, address, city, state, zipDigits);
+    
+    // Change button text
+    const submitBtn = document.querySelector('button[onclick="processPayment()"]');
+    if (submitBtn) {
+        submitBtn.textContent = 'QR Code Generated - Complete Payment Above';
+        submitBtn.disabled = true;
+    }
+    
+    showNotification('📱 QR code generated! Complete payment within 5 minutes', 'info');
+}
+
+// Generate UPI QR code (placeholder implementation)
+function generateUPIQRCode(amount) {
+    const qrContainer = document.getElementById('upiQRCode');
+    
+    // Clear previous QR code
+    qrContainer.innerHTML = '';
+    
+    // Generate unique transaction ID
+    const transactionId = 'PH' + Date.now() + Math.random().toString(36).substr(2, 5).toUpperCase();
+    
+    // Create UPI payment URL
+    const upiUrl = `upi://pay?pa=chetanpatel171005@oksbi&pn=Property Hunt&am=${amount}.00&cu=INR&tn=${transactionId}`;
+    
+    // Generate QR code
+    new QRCode(qrContainer, {
+        text: upiUrl,
+        width: 180,
+        height: 180,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+    
+    // Store transaction ID for verification
+    window.currentUPITransactionId = transactionId;
+    
+    // Update transaction ID display
+    const transactionIdElement = document.getElementById('upiTransactionId');
+    if (transactionIdElement) {
+        transactionIdElement.textContent = transactionId;
+    }
+}
+
+// Start UPI payment timer
+function startUPITimer(finalTotal, cartCheckout, userEmail, firstName, lastName, email, phoneDigits, address, city, state, zipDigits) {
+    let timeLeft = 300; // 5 minutes in seconds
+    const timerElement = document.getElementById('upiTimer');
+    const submitBtn = document.querySelector('button[onclick="processPayment()"]');
+    const verifyBtn = document.getElementById('upiVerifyBtn');
+    
+    const timer = setInterval(() => {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        timeLeft--;
+        
+        if (timeLeft < 0) {
+            clearInterval(timer);
+            timerElement.textContent = '00:00';
+            timerElement.classList.add('text-red-600');
+            
+            // Payment timeout
+            showNotification('❗ Payment timeout! Please try again', 'error');
+            
+            // Reset UI
+            document.getElementById('upiInstructions').classList.remove('hidden');
+            document.getElementById('upiQRContainer').classList.add('hidden');
+            
+            if (submitBtn) {
+                submitBtn.textContent = 'Complete Purchase';
+                submitBtn.disabled = false;
+            }
+            
+            // Disable verify button
+            if (verifyBtn) {
+                verifyBtn.disabled = true;
+                verifyBtn.textContent = 'Payment Timeout';
+            }
+        }
+    }, 1000);
+    
+    // Store timer reference for cleanup
+    window.upiTimer = timer;
+    
+    // Add verify button event listener
+    if (verifyBtn) {
+        verifyBtn.addEventListener('click', function() {
+            if (timeLeft > 0) {
+                clearInterval(timer);
+                processUPIPayment(finalTotal, cartCheckout, userEmail, firstName, lastName, email, phoneDigits, address, city, state, zipDigits);
+            } else {
+                showNotification('❗ Payment timeout! Please try again', 'error');
+            }
+        });
+    }
+}
+
+// Process UPI payment (called when payment is detected or simulated)
+function processUPIPayment(finalTotal, cartCheckout, userEmail, firstName, lastName, email, phoneDigits, address, city, state, zipDigits) {
+    // Clear any existing timer
+    if (window.upiTimer) {
+        clearInterval(window.upiTimer);
+    }
+    
+    // Convert cart items to order format
+    const cartItems = cartCheckout.map(item => ({
+        property_id: item.property_id,
+        title: item.title,
+        city: item.city,
+        quantity: item.quantity,
+        price: item.price
+    }));
+    
+    const tax = Math.round((finalTotal * 5) / 105); // Reverse calculate tax
+    const subtotal = finalTotal - tax;
+    
+    // Show processing state
+    showNotification('⏳ Verifying UPI payment...', 'info');
+    
+    // Disable verify button
+    const verifyBtn = document.getElementById('upiVerifyBtn');
+    if (verifyBtn) {
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = 'Verifying...';
+    }
+    
+    // Create FormData for order
+    const formData = new FormData();
+    formData.append('action', 'create');
+    formData.append('user_email', userEmail);
+    formData.append('total_amount', finalTotal);
+    formData.append('tax_amount', tax);
+    formData.append('payment_method', 'upi');
+    formData.append('billing_name', firstName + ' ' + lastName);
+    formData.append('billing_email', email);
+    formData.append('billing_phone', phoneDigits);
+    formData.append('billing_address', address);
+    formData.append('billing_city', city);
+    formData.append('billing_state', state);
+    formData.append('billing_zip', zipDigits);
+    formData.append('cart_items', JSON.stringify(cartItems));
+    appendDocumentationFiles(formData);
+    
+    // Send order to server
+    fetch('backend/api_orders.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showNotification('✅ UPI Payment successful! Order placed.', 'success');
+            
+            // Clear cart and redirect
+            setTimeout(() => {
+                clearCart();
+                window.location.href = 'success.html?order=' + data.order_number;
+            }, 1500);
+        } else {
+            showNotification('❗ ' + (data.error || 'Payment failed'), 'error');
+            
+            // Reset UI on failure
+            document.getElementById('upiInstructions').classList.remove('hidden');
+            document.getElementById('upiQRContainer').classList.add('hidden');
+            
+            const submitBtn = document.querySelector('button[onclick="processPayment()"]');
+            if (submitBtn) {
+                submitBtn.textContent = 'Complete Purchase';
+                submitBtn.disabled = false;
+            }
+            
+            // Re-enable verify button
+            if (verifyBtn) {
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'Verify Payment';
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('❗ Network error. Please try again.', 'error');
+        
+        // Reset UI on error
+        document.getElementById('upiInstructions').classList.remove('hidden');
+        document.getElementById('upiQRContainer').classList.add('hidden');
+        
+        const submitBtn = document.querySelector('button[onclick="processPayment()"]');
+        if (submitBtn) {
+            submitBtn.textContent = 'Complete Purchase';
+            submitBtn.disabled = false;
+        }
+        
+        // Re-enable verify button
+        if (verifyBtn) {
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = 'Verify Payment';
+        }
+    });
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    loadCheckoutItems();
+    initCheckoutWizard();
+});
+
+// Payment method toggle
+document.querySelectorAll('input[name="payment"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const cardPayment = document.getElementById('cardPayment');
+        const upiPayment = document.getElementById('upiPayment');
+        const bankPayment = document.getElementById('bankPayment');
+        if (this.value === 'card') {
+            cardPayment.classList.remove('hidden');
+            upiPayment.classList.add('hidden');
+            bankPayment.classList.add('hidden');
+        } else if (this.value === 'upi') {
+            cardPayment.classList.add('hidden');
+            upiPayment.classList.remove('hidden');
+            bankPayment.classList.add('hidden');
+        } else if (this.value === 'bank') {
+            cardPayment.classList.add('hidden');
+            upiPayment.classList.add('hidden');
+            bankPayment.classList.remove('hidden');
+            // Update bank amount when bank transfer is selected
+            updateCheckoutSummary();
+        }
+    });
+});
+
+// Card input formatting
+document.addEventListener('DOMContentLoaded', function() {
+    // Format card number (add spaces every 4 digits)
+    const cardNumberInput = document.getElementById('cardNumber');
+    if (cardNumberInput) {
+        cardNumberInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            e.target.value = formattedValue;
+        });
+    }
+    
+    // Format expiry (MM/YY)
+    const cardExpiryInput = document.getElementById('cardExpiry');
+    if (cardExpiryInput) {
+        cardExpiryInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+    }
+    
+    // Allow only numbers in CVV
+    const cardCVVInput = document.getElementById('cardCVV');
+    if (cardCVVInput) {
+        cardCVVInput.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+        });
+    }
+    
+    // Format phone input (10 digits only)
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+        });
+    }
+
+    const documentUpload = document.getElementById('documentUpload');
+    if (documentUpload) {
+        documentUpload.addEventListener('change', function() {
+            updateDocumentUploadList();
+        });
+        updateDocumentUploadList();
+    }
+    
+    // UPI refresh button
+    const upiRefreshBtn = document.getElementById('upiRefreshBtn');
+    if (upiRefreshBtn) {
+        upiRefreshBtn.addEventListener('click', function() {
+            // Get current cart items
+            const userEmail = localStorage.getItem('userEmail');
+            if (!userEmail) return;
+            
+            fetch(`backend/api_cart.php?action=get&user_email=${encodeURIComponent(userEmail)}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.items) {
+                    const total = data.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                    const tax = Math.round(total * 0.05);
+                    const finalTotal = total + tax;
+                    
+                    generateUPIQRCode(finalTotal);
+                    showNotification('🔄 QR code refreshed with new transaction ID', 'info');
+                }
+            })
+            .catch(error => {
+                console.error('Error refreshing QR:', error);
+            });
+        });
+    }
+});
+
+// Notification function
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 16px 24px;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        z-index: 9999;
+        animation: slideInRight 0.3s ease-out;
+    `;
+    
+    if (type === 'success') {
+        notification.style.backgroundColor = '#10b981';
+    } else if (type === 'error') {
+        notification.style.backgroundColor = '#ef4444';
+    } else if (type === 'warning') {
+        notification.style.backgroundColor = '#f59e0b';
+    } else {
+        notification.style.backgroundColor = '#3b82f6';
+    }
+    
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+
+// Clear cart function
+function clearCart() {
+    const userEmail = localStorage.getItem('userEmail');
+    if (!userEmail) return;
+    
+    fetch('backend/api_cart.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: `action=clear&user_email=${encodeURIComponent(userEmail)}`
+    })
+    .catch(error => console.error('Error clearing cart:', error));
+}
+</script>
+
+<!-- QR Code Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout Debug Test</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        pre { background: #f0f0f0; padding: 10px; overflow-x: auto; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Checkout Page Debug Test</h1>
+    
+    <h2>Test Results:</h2>
+    <div id="results"></div>
+    
+    <script>
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = '✓ ' + message;
+            document.getElementById('results').appendChild(div);
+            console.log(message);
+        }
+        
+        function error(message) {
+            const div = document.createElement('div');
+            div.className = 'error';
+            div.textContent = '✗ ' + message;
+            document.getElementById('results').appendChild(div);
+            console.error(message);
+        }
+        
+        // Test 1: Check if localStorage has userEmail
+        const userEmail = localStorage.getItem('userEmail');
+        if (userEmail) {
+            log('User email found in localStorage: ' + userEmail, 'success');
+        } else {
+            error('No user email found in localStorage');
+            log('Setting demo user email for testing...', 'info');
+            localStorage.setItem('userEmail', 'demo@example.com');
+        }
+        
+        // Test 2: Check if we can access the checkout page
+        log('Current page URL: ' + window.location.href, 'info');
+        
+        // Test 3: Check if form elements exist
+        const formElements = [
+            'firstName', 'lastName', 'email', 'phone', 'address', 'city', 'state', 'zipCode',
+            'cardName', 'cardNumber', 'cardExpiry', 'cardCVV',
+            'checkoutItems', 'subtotal', 'tax', 'totalAmount'
+        ];
+        
+        let missingElements = [];
+        formElements.forEach(id => {
+            const element = document.getElementById(id);
+            if (!element) {
+                missingElements.push(id);
+            }
+        });
+        
+        if (missingElements.length === 0) {
+            log('All form elements found', 'success');
+        } else {
+            error('Missing form elements: ' + missingElements.join(', '));
+        }
+        
+        // Test 4: Check if processPayment function exists
+        if (typeof processPayment === 'function') {
+            log('processPayment function exists', 'success');
+        } else {
+            error('processPayment function not found');
+        }
+        
+        // Test 5: Check if showNotification function exists
+        if (typeof showNotification === 'function') {
+            log('showNotification function exists', 'success');
+        } else {
+            error('showNotification function not found');
+        }
+        
+        // Test 6: Test showNotification
+        log('Testing showNotification...', 'info');
+        showNotification('Test notification', 'success');
+        
+        // Test 7: Simulate cart data
+        log('Simulating cart data fetch...', 'info');
+        const demoCart = [
+            {
+                id: 1,
+                property_id: 1,
+                title: 'Modern white house with a pool',
+                city: 'Mumbai',
+                price: 68000000,
+                quantity: 1,
+                thumbnail_image: 'https://via.placeholder.com/100'
+            }
+        ];
+        log('Demo cart data: ' + JSON.stringify(demoCart), 'info');
+    </script>
+</body>
+</html>

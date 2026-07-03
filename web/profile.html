@@ -6,7 +6,7 @@
 <title>property hunt</title>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
         tailwind.config = {
@@ -15,8 +15,14 @@
                 extend: {
                     colors: {
                         "primary": "#135bec",
+                        "primary-dark": "#0e45b5",
                         "background-light": "#f6f6f8",
                         "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e2736",
+                        "border-color": "#e5e7eb",
+                        "text-main": "#111318",
+                        "text-sub": "#6b7280",
                     },
                     fontFamily: {
                         "display": ["Public Sans", "sans-serif"]
@@ -30,12 +36,14 @@
         body { font-family: "Public Sans", sans-serif; }
     </style>
 </head>
-<script src="auth.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/animations.js"></script>
 <body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white">
 <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden font-display">
 <!-- Top Navigation -->
 <header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-[#2a3140] bg-white dark:bg-background-dark px-10 py-3">
-<a href="daksh.html" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+<a href="index.html" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
 <div class="text-primary size-8 flex items-center justify-center">
 <span class="material-symbols-outlined !text-[32px]">real_estate_agent</span>
 </div>
@@ -43,10 +51,11 @@
 </a>
 <div class="flex flex-1 justify-end gap-8">
 <div class="hidden md:flex items-center gap-9">
-<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Buy</a>
-<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Sell</a>
-<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Rent</a>
-<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Agents</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">home</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="buy.html">Buy</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="sell.html">Sell</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="rent.html">Rent</a>
+<a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="agents.html">Agents</a>
 <button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-blue-700 transition-colors">
 <span class="truncate">List Property</span>
 </button>
@@ -55,11 +64,9 @@
     <div id="profileMenu" class="absolute right-0 mt-2 w-48 bg-white dark:bg-[#1e2736] rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 hidden">
         <a class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" href="profile.html">My Profile</a>
         <hr class="border-gray-200 dark:border-gray-700 my-1">
-        <button id="navLoginLink" onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-red-600
-         hover:bg-gray-100 dark:hover:bg-gray-700">login</button>
+        <button id="navLoginLink" onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700">login</button>
     </div>
 </div>
-</button>
 </div>
 </header>
 <div class="flex-1 max-w-[1440px] mx-auto w-full px-6 py-8 flex gap-8 items-start">
@@ -68,6 +75,7 @@
     <div id="profileAvatar" class="size-24 rounded-full bg-cover bg-center mb-4 border-2 border-white dark:border-gray-700 shadow-md" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiZrLqcJ5H7Ve2NAFgV8ydPRKT4pHw__RJD3sgdEs88mlL-rmMe7oh1Z6nDwQuw52sQFqqpsgmlaERlqyCUbfRWBR9FZmLnEY2qFdkzgAR8S-EiAszOw8_NFYyJFfuHBaJRZrY2qYBS5LBYwcPAkgoCsAzENsRAhbpnIA-T2NoEf5aXTcAz78Wiq5zrqPF-peAJRKVGXIXHVqIY-8_AT8dTNnokWJoiRz5YQgxAREVgwC3WnhtGOuAE7H-KWeByflPETLXeh6HWRjg');"></div>
 <h3 id="profileNameDisplay" class="text-lg font-bold text-text-main dark:text-white"></h3>
 <p id="profileEmailDisplay" class="text-text-sub text-sm mb-4"></p>
+<p id="profilePhoneDisplay" class="text-text-sub text-sm mb-4"></p>
 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
                     Verified Seller
                 </span>
@@ -98,7 +106,7 @@
 <div  id="navLoginLink" class="border-t border-border-color dark:border-gray-800 my-1"></div>
 <button  id="navLoginLink" class="w-full flex items-center gap-3 px-6 py-4 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors border-l-4 border-transparent text-left font-medium" onclick="logout()">
 <span class="material-symbols-outlined">logout</span>
-                    Sign Out
+                   login in
                 </button>
 </nav>
 </aside>
@@ -166,146 +174,154 @@
 
 </body>
 <script>
-        // Initialize login/logout button based on auth state
-    function updateAuthButton() {
-        const navLoginLink = document.getElementById('navLoginLink');
-        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-        
-        if (isLoggedIn) {
-            navLoginLink.textContent = 'Logout';
-            navLoginLink.onclick = function() { logout(); };
+// Profile page initialization and user detail display
+
+    // Update profile display in sidebar
+    const profileNameDisplay = document.getElementById('profileNameDisplay');
+    const profileEmailDisplay = document.getElementById('profileEmailDisplay');
+    const profilePhoneDisplay = document.getElementById('profilePhoneDisplay');
+    const profileAvatar = document.getElementById('profileAvatar');
+    const profileBtn = document.getElementById('profileBtn');
+
+    if (profileNameDisplay) {
+        profileNameDisplay.textContent = user.name || '';
+    }
+    if (profileEmailDisplay) {
+        profileEmailDisplay.textContent = user.email || '';
+    }
+    if (profilePhoneDisplay) {
+        profilePhoneDisplay.textContent = user.phone || '';
+    }
+
+    // Update avatar if available
+    if (user.avatar_url && profileAvatar) {
+        profileAvatar.style.backgroundImage = `url("${user.avatar_url}")`;
+    }
+    if (user.avatar_url && profileBtn) {
+        profileBtn.style.backgroundImage = `url("${user.avatar_url}")`;
+    }
+
+    // Auto-fill profile form fields
+    const setValue = (id, value) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if ('value' in el) {
+            el.value = value || '';
         } else {
-            navLoginLink.textContent = 'Login';
-            navLoginLink.onclick = function() { login(); };
+            el.textContent = value || '';
         }
-    }
+    };
 
-    // Call on page load
-    updateAuthButton();
+    setValue('profileFullName', user.name || '');
+    setValue('profileEmail', user.email || '');
+    setValue('profilePhone', user.phone || '');
+}
 
-    // Call this function after successful login
-    function handleLoginSuccess() {
-        localStorage.setItem('isLoggedIn', 'true');
-        updateAuthButton();
-    }
+/**
+ * Clear user profile display on logout
+ */
+function clearProfileDisplay() {
+    const profileNameDisplay = document.getElementById('profileNameDisplay');
+    const profileEmailDisplay = document.getElementById('profileEmailDisplay');
+    const profilePhoneDisplay = document.getElementById('profilePhoneDisplay');
+    const profileAvatar = document.getElementById('profileAvatar');
+    const profileBtn = document.getElementById('profileBtn');
 
-    // Update logout function
-    function logout() {
-        localStorage.setItem('isLoggedIn', 'false');
-        updateAuthButton();
-    }
-    
-    document.getElementById('profileBtn').addEventListener('click', function() {
-        document.getElementById('profileMenu').classList.toggle('hidden');
-    });
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('#profileBtn') && !e.target.closest('#profileMenu')) {
-            document.getElementById('profileMenu').classList.add('hidden');
-        }
-    });
+    // Default avatar URL
+    const defaultAvatarUrl = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDiZrLqcJ5H7Ve2NAFgV8ydPRKT4pHw__RJD3sgdEs88mlL-rmMe7oh1Z6nDwQuw52sQFqqpsgmlaERlqyCUbfRWBR9FZmLnEY2qFdkzgAR8S-EiAszOw8_NFYyJFfuHBaJRZrY2qYBS5LBYwcPAkgoCsAzENsRAhbpnIA-T2NoEf5aXTcAz78Wiq5zrqPF-peAJRKVGXIXHVqIY-8_AT8dTNnokWJoiRz5YQgxAREVgwC3WnhtGOuAE7H-KWeByflPETLXeh6HWRjg';
 
-document.addEventListener('DOMContentLoaded', function () {
-    try {
-        if (typeof getCurrentUser === 'function') {
-            const user = getCurrentUser();
+    if (profileNameDisplay) profileNameDisplay.textContent = '';
+    if (profileEmailDisplay) profileEmailDisplay.textContent = '';
+    if (profilePhoneDisplay) profilePhoneDisplay.textContent = '';
+    if (profileAvatar) profileAvatar.style.backgroundImage = `url("${defaultAvatarUrl}")`;
+    if (profileBtn) profileBtn.style.backgroundImage = `url("${defaultAvatarUrl}")`;
 
-            // Update nav/login area
-            const navLogin = document.getElementById('navLoginLink');
-            if (user && navLogin) {
-                const logoutBtn = document.createElement('button');
-                logoutBtn.className = 'w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700';
-                logoutBtn.textContent = 'Logout';
-                logoutBtn.onclick = function () {
-                    localStorage.removeItem('loggedInUser');
-                    sessionStorage.clear();
-                    window.location.href = 'daksh.html';
-                };
-
-                navLogin.replaceWith(logoutBtn);
-            }
-
-            // Auto-fill profile fields if present
-            if (user) {
-                try {
-                    const setValue = (id, value) => {
-                        const el = document.getElementById(id);
-                        if (!el) return;
-                        if ('value' in el) el.value = value || '';
-                        else el.textContent = value || '';
-                    };
-
-                    setValue('profileFullName', user.name || user.fullName || '');
-                    setValue('profileEmail', user.email || '');
-                    setValue('profilePhone', user.phone || user.phoneNumber || '');
-                    setValue('profileLocation', user.location || '');
-                    setValue('profileBio', user.bio || '');
-
-                    const nameDisplay = document.getElementById('profileNameDisplay');
-                    const emailDisplay = document.getElementById('profileEmailDisplay');
-                    const avatarEl = document.getElementById('profileAvatar');
-                    if (nameDisplay) nameDisplay.textContent = user.name || user.fullName || nameDisplay.textContent;
-                    if (emailDisplay) emailDisplay.textContent = user.email || emailDisplay.textContent;
-                    if (avatarEl && (user.avatar || user.photo)) {
-                        avatarEl.style.backgroundImage = `url("${user.avatar || user.photo}")`;
-                    }
-                } catch (fillErr) {
-                    console.warn('Profile autofill error:', fillErr);
-                }
-            }
-        }
-    } catch (e) {
-        console.error('Auth check error:', e);
-    }
-    // Handle sign out button click
-    const signOutBtn = document.querySelector('button[onclick="logout()"]');
-    if (signOutBtn) {
-        signOutBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            localStorage.removeItem('loggedInUser');
-            localStorage.removeItem('isLoggedIn');
-            sessionStorage.clear();
-            window.location.href = 'daksh.html';
-        });
-    }
-});
-// Handle profile avatar change
-const profileAvatarMainBtn = document.getElementById('profileAvatarMain');
-if (profileAvatarMainBtn) {
-    profileAvatarMainBtn.addEventListener('click', function() {
-        const fileInput = document.createElement('input');
-        fileInput.type = 'file';
-        fileInput.accept = 'image/*';
-        fileInput.onchange = function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const imageUrl = event.target.result;
-                    document.getElementById('profileAvatar').style.backgroundImage = `url("${imageUrl}")`;
-                    document.getElementById('profileBtn').style.backgroundImage = `url("${imageUrl}")`;
-                    document.getElementById('profileAvatarMainBtn').style.backgroundImage = `url("${imageUrl}")`;
-
-                };
-                reader.readAsDataURL(file);
-            }
-        };
-        fileInput.click();
+    // Clear form fields
+    const fieldIds = ['profileFullName', 'profileEmail', 'profilePhone', 'profileLocation', 'profileBio'];
+    fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && 'value' in el) el.value = '';
     });
 }
-// Enable remove profile picture button
-document.querySelectorAll('button').forEach(btn => {
-    if (btn.textContent.trim() === 'Remove') {
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        btn.style.cursor = 'pointer';
-        btn.addEventListener('click', function() {
-            const defaultAvatarUrl = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDiZrLqcJ5H7Ve2NAFgV8ydPRKT4pHw__RJD3sgdEs88mlL-rmMe7oh1Z6nDwQuw52sQFqqpsgmlaERlqyCUbfRWBR9FZmLnEY2qFdkzgAR8S-EiAszOw8_NFYyJFfuHBaJRZrY2qYBS5LBYwcPAkgoCsAzENsRAhbpnIA-T2NoEf5aXTcAz78Wiq5zrqPF-peAJRKVGXIXHVqIY-8_AT8dTNnokWJoiRz5YQgxAREVgwC3WnhtGOuAE7H-KWeByflPETLXeh6HWRjg';
-            document.getElementById('profileAvatar').style.backgroundImage = `url("${defaultAvatarUrl}")`;
-            document.getElementById('profileBtn').style.backgroundImage = `url("${defaultAvatarUrl}")`;
-            document.getElementById('profileAvatarMainBtn').style.backgroundImage = `url("${defaultAvatarUrl}")`;
-        });
 
+/**
+ * Override global logout to include profile clearing
+ */
+window.logoutWithProfileClear = function() {
+    clearProfileDisplay();
+    logout(); // Call the auth.js logout function
+}
+
+// Profile menu dropdown
+document.addEventListener('DOMContentLoaded', function() {
+    // Display user profile details
+    displayUserProfile();
+
+    // Update cart badge if cart.js is available
+    if (typeof updateCartCount === 'function') {
+        updateCartCount();
     }
+
+    // Profile menu toggle
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    
+    if (profileBtn && profileMenu) {
+        profileBtn.addEventListener('click', function() {
+            profileMenu.classList.toggle('hidden');
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#profileBtn') && !e.target.closest('#profileMenu')) {
+                profileMenu.classList.add('hidden');
+            }
+        });
+    }
+
+    // Handle logout button
+    const navLoginLink = document.getElementById('navLoginLink');
+    if (navLoginLink) {
+        navLoginLink.onclick = function(e) {
+            e.preventDefault();
+            logoutWithProfileClear();
+        };
+    }
+
+    // Handle profile avatar change
+    const profileAvatarMainBtn = document.getElementById('profileAvatarMain');
+    if (profileAvatarMainBtn) {
+        profileAvatarMainBtn.addEventListener('click', function() {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const imageUrl = event.target.result;
+                        document.getElementById('profileAvatar').style.backgroundImage = `url("${imageUrl}")`;
+                        document.getElementById('profileBtn').style.backgroundImage = `url("${imageUrl}")`;
+                        document.getElementById('profileAvatarMainBtn').style.backgroundImage = `url("${imageUrl}")`;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            fileInput.click();
+        });
+    }
+
+    // Handle remove profile picture button
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.textContent.trim() === 'Remove') {
+            btn.addEventListener('click', function() {
+                const defaultAvatarUrl = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDiZrLqcJ5H7Ve2NAFgV8ydPRKT4pHw__RJD3sgdEs88mlL-rmMe7oh1Z6nDwQuw52sQFqqpsgmlaERlqyCUbfRWBR9FZmLnEY2qFdkzgAR8S-EiAszOw8_NFYyJFfuHBaJRZrY2qYBS5LBYwcPAkgoCsAzENsRAhbpnIA-T2NoEf5aXTcAz78Wiq5zrqPF-peAJRKVGXIXHVqIY-8_AT8dTNnokWJoiRz5YQgxAREVgwC3WnhtGOuAE7H-KWeByflPETLXeh6HWRjg';
+                document.getElementById('profileAvatar').style.backgroundImage = `url("${defaultAvatarUrl}")`;
+                document.getElementById('profileBtn').style.backgroundImage = `url("${defaultAvatarUrl}")`;
+                document.getElementById('profileAvatarMainBtn').style.backgroundImage = `url("${defaultAvatarUrl}")`;
+            });
+        }
+    });
 });
 </script>
 </html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In | admin panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {},
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": ["Public Sans"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased">
+<!-- TopNavBar: SUPPRESSED for focused transactional journey per Shell Visibility & Relevance rule -->
+<!-- The prompt requested it, but the Hierarchy Mandate for "Linear/Transactional: Login" requires suppression to prioritize the Canvas. -->
+<main class="relative flex-grow flex items-center justify-center min-h-screen overflow-hidden">
+<!-- Background Architectural Image -->
+<div class="absolute inset-0 z-0">
+<img alt="Modern luxury villa at dusk" class="w-full h-full object-cover" data-alt="Sleek modern architectural home at dusk with warm interior lighting glowing through large glass windows and a deep blue twilight sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW6t5l9_88X5P0rhEKVuKwCQdAhoh_92TppM4wgey8XYYjXiq_ccrde2dchEcaoglvldp4YCRw9fpEn9CdO2UP5egBUypmfdW3HgQlzLqNTkQQvA4tc69N62-mB6uLbKkNkC8tnStQyMH1f3PpnDl7GN_XabqBS5n1GcVf1UyYK0xtvv4ZZ-bjstuTHHoyZPrjCuy3n3iHGfKB8dy1rdz5X7C0Bct94K4vXOVdLOQaycQMreBk0Mll4py-GNFVAK7BDqP9jejPigM4"/>
+<div class="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px]"></div>
+</div>
+<!-- Login Card -->
+<div class="relative z-10 w-full max-w-md px-6 py-12">
+<div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl rounded-xl p-8 md:p-10 border border-white/20 dark:border-slate-800">
+<!-- Brand Identity -->
+<div class="flex flex-col items-center mb-8">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-4xl" style="font-variation-settings: 'FILL' 1;">domain</span>
+<span class="text-2xl font-bold tracking-tight text-blue-700 dark:text-blue-300">Property Hunt</span>
+</div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Welcome Back</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1 text-sm">Admin panel sign in</p>
+</div>
+<form class="space-y-5" id="loginForm">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="email">Username and Email Address</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-xl">mail</span>
+</span>
+<input class="block w-full pl-10 pr-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" id="email" name="email" placeholder="Username or email address" type="text" required/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="password">Password</label>
+<button class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline" id="forgotPasswordBtn" type="button">Forgot password?</button>
+</div>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-xl">lock</span>
+</span>
+<input class="block w-full pl-10 pr-10 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" id="password" name="password" placeholder="••••••••" type="password" required/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 rounded bg-white dark:bg-slate-800" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block text-sm text-slate-600 dark:text-slate-400" for="remember-me">Remember me</label>
+</div>
+<!-- Error Message -->
+<div class="hidden p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg" id="loginError">
+<p class="text-sm text-red-600 dark:text-red-400" id="loginErrorText"></p>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98]" id="loginBtn" type="submit">
+                        Sign In
+                    </button>
+</form>
+
+</div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 flex items-center justify-center" id="forgotPasswordModal">
+<div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl rounded-xl p-8 md:p-10 border border-white/20 dark:border-slate-800 w-full max-w-md mx-4">
+<!-- Header -->
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Reset Password</h2>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+</div>
+
+<!-- Reset Form -->
+<form class="space-y-5" id="resetPasswordForm">
+<!-- Email/Username Field -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="resetEmail">Email or Username</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-xl">mail</span>
+</span>
+<input class="block w-full pl-10 pr-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" id="resetEmail" name="resetEmail" placeholder="name@company.com" type="text" required/>
+</div>
+</div>
+
+<!-- New Password Field -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="newPassword">New Password</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-xl">lock</span>
+</span>
+<input class="block w-full pl-10 pr-10 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" id="newPassword" name="newPassword" placeholder="••••••••" type="password" required/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600" id="toggleNewPassword" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+
+<!-- Confirm Password Field -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="confirmPassword">Confirm Password</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-xl">lock</span>
+</span>
+<input class="block w-full pl-10 pr-10 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" id="confirmPassword" name="confirmPassword" placeholder="••••••••" type="password" required/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600" id="toggleConfirmPassword" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+
+<!-- Error Message -->
+<div class="hidden p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg" id="resetError">
+<p class="text-sm text-red-600 dark:text-red-400" id="resetErrorText"></p>
+</div>
+
+<!-- Success Message -->
+<div class="hidden p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg" id="resetSuccess">
+<p class="text-sm text-green-600 dark:text-green-400" id="resetSuccessText"></p>
+</div>
+
+<!-- Buttons -->
+<div class="flex gap-3">
+<button class="flex-1 bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-900 dark:text-white font-bold py-3 px-4 rounded-lg transition-all" id="cancelResetBtn" type="button">
+Cancel
+</button>
+<button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98]" type="submit">
+Reset Password
+</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+
+<script>
+  
+// Password visibility toggles
+document.addEventListener('DOMContentLoaded', function() {
+    // Login form
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const loginErrorText = document.getElementById('loginErrorText');
+    
+    // Handle login form submission
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('remember-me').checked;
+        
+        // Reset error
+        loginError.classList.add('hidden');
+        
+        // Validate
+        if (!email || !password) {
+            loginErrorText.textContent = 'Please enter username/email and password';
+            loginError.classList.remove('hidden');
+            return;
+        }
+        
+        // Send login request
+        fetch('../backend/admin_login.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Store session data so dashboard can validate logged-in state
+                sessionStorage.setItem('admin_email', email);
+                sessionStorage.setItem('admin_username', (data.user && data.user.username) ? data.user.username : email);
+                if (rememberMe) {
+                    localStorage.setItem('admin_email', email);
+                    localStorage.setItem('admin_username', (data.user && data.user.username) ? data.user.username : email);
+                }
+                // Redirect to admin dashboard
+                window.location.href = './dashboard.html';
+            } else {
+                loginErrorText.textContent = data.message || 'Login failed';
+                loginError.classList.remove('hidden');
+            }
+        })
+        .catch(error => {
+            loginErrorText.textContent = 'An error occurred. Please try again.';
+            loginError.classList.remove('hidden');
+            console.error('Error:', error);
+        });
+    });
+    
+    // Forgot password modal elements
+    const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelResetBtn = document.getElementById('cancelResetBtn');
+    const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+    const resetPasswordForm = document.getElementById('resetPasswordForm');
+    
+    // Toggle forgot password modal
+    forgotPasswordBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        forgotPasswordModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    });
+    
+    closeModalBtn.addEventListener('click', function() {
+        forgotPasswordModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        resetPasswordForm.reset();
+        document.getElementById('resetError').classList.add('hidden');
+        document.getElementById('resetSuccess').classList.add('hidden');
+    });
+    
+    cancelResetBtn.addEventListener('click', function() {
+        forgotPasswordModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        resetPasswordForm.reset();
+        document.getElementById('resetError').classList.add('hidden');
+        document.getElementById('resetSuccess').classList.add('hidden');
+    });
+    
+    // Close modal on background click
+    forgotPasswordModal.addEventListener('click', function(e) {
+        if (e.target === forgotPasswordModal) {
+            forgotPasswordModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            resetPasswordForm.reset();
+            document.getElementById('resetError').classList.add('hidden');
+            document.getElementById('resetSuccess').classList.add('hidden');
+        }
+    });
+    
+    // Password visibility toggles for reset form
+    const toggleNewPassword = document.getElementById('toggleNewPassword');
+    const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+    const newPasswordInput = document.getElementById('newPassword');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    
+    toggleNewPassword.addEventListener('click', function(e) {
+        e.preventDefault();
+        const type = newPasswordInput.type === 'password' ? 'text' : 'password';
+        newPasswordInput.type = type;
+    });
+    
+    toggleConfirmPassword.addEventListener('click', function(e) {
+        e.preventDefault();
+        const type = confirmPasswordInput.type === 'password' ? 'text' : 'password';
+        confirmPasswordInput.type = type;
+    });
+    
+    // Reset password form submission
+    resetPasswordForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const resetEmail = document.getElementById('resetEmail').value;
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const resetError = document.getElementById('resetError');
+        const resetSuccess = document.getElementById('resetSuccess');
+        const resetErrorText = document.getElementById('resetErrorText');
+        const resetSuccessText = document.getElementById('resetSuccessText');
+        
+        // Reset messages
+        resetError.classList.add('hidden');
+        resetSuccess.classList.add('hidden');
+        
+        // Validation
+        if (!resetEmail || !newPassword || !confirmPassword) {
+            resetErrorText.textContent = 'All fields are required';
+            resetError.classList.remove('hidden');
+            return;
+        }
+        
+        if (newPassword.length < 6) {
+            resetErrorText.textContent = 'Password must be at least 6 characters long';
+            resetError.classList.remove('hidden');
+            return;
+        }
+        
+        if (newPassword !== confirmPassword) {
+            resetErrorText.textContent = 'Passwords do not match';
+            resetError.classList.remove('hidden');
+            return;
+        }
+        
+        // Send reset request to backend
+        fetch('../backend/reset_password.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email: resetEmail,
+                newPassword: newPassword
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                resetSuccessText.textContent = 'Password reset successfully! Redirecting to login...';
+                resetSuccess.classList.remove('hidden');
+                resetPasswordForm.reset();
+                
+                // Redirect after 2 seconds
+                setTimeout(function() {
+                    forgotPasswordModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                    resetSuccess.classList.add('hidden');
+                }, 2000);
+            } else {
+                resetErrorText.textContent = data.message || 'Failed to reset password';
+                resetError.classList.remove('hidden');
+            }
+        })
+        .catch(error => {
+            resetErrorText.textContent = 'An error occurred. Please try again.';
+            resetError.classList.remove('hidden');
+            console.error('Error:', error);
+        });
+    });
+});
+</script>
+
+</body></html>

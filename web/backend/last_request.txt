@@ -1,0 +1,1 @@
+{"name":"chetan","email":"chetanpatel171005@gmail.com","phone":"9879525831","password":"12345678","confirm":"12345678"}

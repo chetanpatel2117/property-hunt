@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Property Management Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+ <style data-purpose="global-styles">
+     * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f4f5f7; color: #334155; text-rendering: optimizeLegibility; }
+    button, input, select { font-family: inherit; font-size: inherit; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* Dashboard Layout */
+    .dashboard-container { display: flex; height: 100vh; overflow: hidden; }
+
+    /* Sidebar Styles */
+    .sidebar { width: 16rem; background-color: #ffffff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; padding: 1.5rem; overflow-y: auto; background: #fff; }
+    .sidebar-brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .brand-icon { width: 2.5rem; height: 2.5rem; border-radius: 1rem; background-color: #0f172a; display: flex; align-items: center; justify-content: center; color: #ffffff; }
+    .brand-info p { font-size: 0.875rem; color: #64748b; }
+    .brand-info h1 { font-size: 1.25rem; font-weight: 600; color: #0f172a; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-item { display: block; padding: 0.75rem 1rem; border-radius: 1rem; color: #475569; font-weight: 500; }
+    .nav-item:hover { background-color: #f1f5f9; color: #0f172a; }
+    .nav-item.active { background-color: #0f172a; color: #ffffff; }
+    .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .btn-add-property { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 1rem; background-color: #fef3c7; color: #78350f; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-add-property:hover { background-color: #fde68a; }
+    .btn-logout { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 1rem; background-color: #f43f5e; color: #ffffff; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-logout:hover { background-color: #e11d48; }
+
+    /* Main Area Content */
+    .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    
+    /* Header Styles */
+    .main-header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; }
+    .header-title p { font-size: 0.875rem; color: #64748b; }
+    .header-title h2 { font-size: 1.875rem; font-weight: 600; color: #0f172a; }
+    .header-actions { display: flex; align-items: center; gap: 1rem; }
+    .icon-btn { width: 2.75rem; height: 2.75rem; border-radius: 1rem; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #475569; cursor: pointer; transition: background 0.2s; }
+    .icon-btn:hover { background-color: #e2e8f0; }
+    .profile-container,
+    .notification-container { position: relative; }
+    .profile-btn { width: 2.75rem; height: 2.75rem; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #cbd5e1; cursor: pointer; }
+    .profile-menu,
+    .notification-menu { position: absolute; right: 0; margin-top: 0.5rem; width: 16rem; background-color: #ffffff; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border: 1px solid #e2e8f0; z-index: 50; }
+    .profile-menu.hidden,
+    .notification-menu.hidden { display: none; }
+    .profile-menu a { display: block; padding: 0.75rem 1rem; font-size: 0.875rem; color: #334155; }
+    .profile-menu a:hover { background-color: #f8fafc; }
+    .notification-menu-header { padding: 0.75rem 1rem; font-size: 0.9rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; }
+    .notification-item { display: flex; flex-direction: column; padding: 0.85rem 1rem; gap: 0.25rem; color: #334155; border-bottom: 1px solid #f1f5f9; }
+    .notification-item:last-child { border-bottom: none; }
+    .notification-item:hover { background-color: #f8fafc; }
+    .notification-title { font-size: 0.95rem; font-weight: 600; }
+    .notification-time { font-size: 0.8rem; color: #64748b; }
+
+    /* Content Area Scrollable Body */
+    .scrollable-body { flex: 1; overflow-y: auto; padding: 2rem; }
+    .content-wrapper { max-width: 80rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+
+
+    /* Workspace Content Panel View wrapper */
+    .dashboard-view-body {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Core Stats Grid Widgets */
+    .stats-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .stats-matrix-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .stats-matrix-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .stat-metric-card {
+      background-color: #ffffff;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      border: 1px solid #f1f5f9;
+    }
+    .stat-label {
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* Secondary Split Dashboard Analytics Row Styles */
+    .analytics-split-layout {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .analytics-split-layout {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .lg-span-two-cols {
+        grid-column: span 2 / span 2;
+      }
+    }
+    .analytics-panel-card {
+      background-color: #ffffff;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      border: 1px solid #f1f5f9;
+    }
+    .panel-card-title {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 1rem;
+    }
+    .activities-list-container {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: #475569;
+    }
+    .chart-container-mock {
+      height: 8rem;
+      width: 100%;
+      background-color: #f8fafc;
+      border-radius: 0.375rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+    }
+
+    /* Progress and layout decorations */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.35s;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .bar-hover:hover {
+      fill: #334155;
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+<script>
+  (function(){
+    try{
+      const logged = sessionStorage.getItem('admin_email') || localStorage.getItem('admin_email');
+      if(!logged){ window.location.href = './login.html'; }
+    }catch(e){ console.error(e); }
+  })();
+</script>
+<div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar custom-scrollbar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <span class="material-symbols-outlined">home</span>
+        </div>
+        <div class="brand-info">
+          <p>Admin Panel</p>
+          <h1>Property Hunt</h1>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">Dashboard</a>
+        <a href="properties.html" class="nav-item">Properties</a>
+        <a href="agent.html" class="nav-item">Agents</a>
+        <a href="booking.html" class="nav-item">Bookings</a>
+        <a href="transactions.html" class="nav-item">Transactions</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-add-property">Add Property</button>
+        <a href="../index.html" class="btn-logout">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area Content -->
+    <main class="main-content">
+      <!-- Header Module -->
+      <header class="main-header">
+        <div class="header-title">
+          <p>Welcome back,</p>
+          <h2>Property Management</h2>
+        </div>
+        <div class="header-actions">
+          <div class="notification-container">
+            <button id="notificationBtn" class="icon-btn" aria-haspopup="true" aria-expanded="false">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <div id="notificationMenu" class="notification-menu hidden">
+              <div class="notification-menu-header">Notifications</div>
+              <a href="#" class="notification-item">
+                <div class="notification-title">New inquiry received</div>
+                <div class="notification-time">2m ago</div>
+              </a>
+              <a href="#" class="notification-item">
+                <div class="notification-title">Property approved</div>
+                <div class="notification-time">1h ago</div>
+              </a>
+              <a href="#" class="notification-item">
+                <div class="notification-title">New agent joined</div>
+                <div class="notification-time">Yesterday</div>
+              </a>
+            </div>
+          </div>
+          <button class="icon-btn">
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+          <div class="profile-container">
+            <button id="profileBtn" aria-haspopup="true" aria-expanded="false" class="profile-btn" style="background-image:url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80');"></button>
+            <div id="profileMenu" class="profile-menu hidden">
+              <a href="profile.html">My Profile</a>
+              <a style="color: #f43f5e;" href="property_hunt/web/index.html">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+
+<section class="dashboard-view-body">
+  <div class="stats-matrix-grid">
+    <div class="stat-metric-card">
+      <p class="stat-label">Total Properties</p>
+      <p class="stat-value">0</p>
+    </div>
+    <div class="stat-metric-card">
+      <p class="stat-label">Total Users</p>
+      <p class="stat-value">0</p>
+    </div>
+    <div class="stat-metric-card">
+      <p class="stat-label">Total Sellers</p>
+      <p class="stat-value">0</p>
+    </div>
+    <div class="stat-metric-card">
+      <p class="stat-label">Total Agents</p>
+      <p class="stat-value">0</p>
+    </div>
+    <div class="stat-metric-card">
+      <p class="stat-label">Total Bookings</p>
+      <p class="stat-value">0</p>
+    </div>
+    <div class="stat-metric-card">
+      <p class="stat-label">Total Revenue</p>
+      <p class="stat-value">0</p>
+    </div>
+  </div>
+
+  <div class="analytics-split-layout">
+    <div class="lg-span-two-cols analytics-panel-card">
+      <h3 class="panel-card-title">Recent Activities</h3>
+      <ul class="activities-list-container">
+      </ul>
+    </div>
+    <div class="analytics-panel-card">
+      <h3 class="panel-card-title">Charts & Analytics</h3>
+      <div class="chart-container-mock">Chart placeholder</div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Robust profile and notification menu toggle: stop propagation, update aria, close on outside click or Escape
+(() => {
+  const profileBtn = document.getElementById('profileBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  const notificationBtn = document.getElementById('notificationBtn');
+  const notificationMenu = document.getElementById('notificationMenu');
+  if (!profileBtn || !profileMenu || !notificationBtn || !notificationMenu) return;
+
+  // Ensure initial aria state
+  if (!profileBtn.hasAttribute('aria-expanded')) profileBtn.setAttribute('aria-expanded', 'false');
+  if (!notificationBtn.hasAttribute('aria-expanded')) notificationBtn.setAttribute('aria-expanded', 'false');
+
+  // Prevent clicks inside menus from closing them
+  profileMenu.addEventListener('click', (e) => e.stopPropagation());
+  notificationMenu.addEventListener('click', (e) => e.stopPropagation());
+
+  // Toggle profile menu on button click
+  profileBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isHidden = profileMenu.classList.toggle('hidden');
+    const expanded = !profileMenu.classList.contains('hidden');
+    profileBtn.setAttribute('aria-expanded', expanded.toString());
+    if (!isHidden && !notificationMenu.classList.contains('hidden')) {
+      notificationMenu.classList.add('hidden');
+      notificationBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Toggle notifications menu on button click
+  notificationBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isHidden = notificationMenu.classList.toggle('hidden');
+    const expanded = !notificationMenu.classList.contains('hidden');
+    notificationBtn.setAttribute('aria-expanded', expanded.toString());
+    if (!isHidden && !profileMenu.classList.contains('hidden')) {
+      profileMenu.classList.add('hidden');
+      profileBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Click outside closes both menus
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!target.closest('#profileBtn') && !target.closest('#profileMenu') && !target.closest('#notificationBtn') && !target.closest('#notificationMenu')) {
+      if (!profileMenu.classList.contains('hidden')) {
+        profileMenu.classList.add('hidden');
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!notificationMenu.classList.contains('hidden')) {
+        notificationMenu.classList.add('hidden');
+        notificationBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // Close with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!profileMenu.classList.contains('hidden')) {
+        profileMenu.classList.add('hidden');
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!notificationMenu.classList.contains('hidden')) {
+        notificationMenu.classList.add('hidden');
+        notificationBtn.setAttribute('aria-expanded', 'false');
+      }
+      profileBtn.focus();
+    }
+  });
+})();
+</script>
+
+</body></html>

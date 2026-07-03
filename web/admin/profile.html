@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Property Management Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+ <style data-purpose="global-styles">
+    :root { --primary: #0f172a; --primary-dark: #1e293b; --danger: #ef4444; --muted: #64748b; --border: #e2e8f0; --bg: #ffffff; --card: #ffffff; --text: #334155; --shadow: 0 12px 25px rgba(0,0,0,.08); --radius: 18px; }
+     * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f4f5f7; color: #334155; text-rendering: optimizeLegibility; }
+    button, input, select { font-family: inherit; font-size: inherit; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* Dashboard Layout */
+    .dashboard-container { display: flex; height: 100vh; overflow: hidden; }
+
+    /* Sidebar Styles */
+    .sidebar { width: 16rem; background-color: #ffffff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; padding: 1.5rem; overflow-y: auto; background: #fff; }
+    .sidebar-brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .brand-icon { width: 2.5rem; height: 2.5rem; border-radius: 1rem; background-color: #0f172a; display: flex; align-items: center; justify-content: center; color: #ffffff; }
+    .brand-info p { font-size: 0.875rem; color: #64748b; }
+    .brand-info h1 { font-size: 1.25rem; font-weight: 600; color: #0f172a; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-item { display: block; padding: 0.75rem 1rem; border-radius: 1rem; color: #475569; font-weight: 500; }
+    .nav-item:hover { background-color: #f1f5f9; color: #0f172a; }
+    .nav-item.active { background-color: #0f172a; color: #ffffff; }
+    .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .btn-add-property { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 1rem; background-color: #fef3c7; color: #78350f; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-add-property:hover { background-color: #fde68a; }
+    .btn-logout { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 1rem; background-color: #f43f5e; color: #ffffff; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-logout:hover { background-color: #e11d48; }
+
+    /* Main Area Content */
+    .main-content { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    
+    /* Header Styles */
+    .main-header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
+    .header-title p { font-size: 0.875rem; color: #64748b; }
+    .header-title h2 { font-size: 1.875rem; font-weight: 600; color: #0f172a; }
+    .header-actions { display: flex; align-items: center; gap: 1rem; }
+    .icon-btn { width: 2.75rem; height: 2.75rem; border-radius: 1rem; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #475569; cursor: pointer; transition: background 0.2s; }
+    .icon-btn:hover { background-color: #e2e8f0; }
+    .profile-container,
+    .notification-container { position: relative; }
+    .profile-btn { width: 2.75rem; height: 2.75rem; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #cbd5e1; cursor: pointer; }
+    .profile-menu,
+    .notification-menu { position: absolute; right: 0; top: calc(100% + 0.5rem); min-width: 18rem; background-color: #ffffff; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border: 1px solid #e2e8f0; z-index: 50; overflow: hidden; }
+    .profile-menu.hidden,
+    .notification-menu.hidden { display: none; }
+    .profile-menu a { display: block; padding: 0.75rem 1rem; font-size: 0.875rem; color: #334155; }
+    .profile-menu a:hover { background-color: #f8fafc; }
+    .notification-menu-header { padding: 0.75rem 1rem; font-size: 0.9rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; }
+    .notification-item { display: flex; flex-direction: column; padding: 0.85rem 1rem; gap: 0.25rem; color: #334155; border-bottom: 1px solid #f1f5f9; }
+    .notification-item:last-child { border-bottom: none; }
+    .notification-item:hover { background-color: #f8fafc; }
+    .notification-title { font-size: 0.95rem; font-weight: 600; }
+    .notification-time { font-size: 0.8rem; color: #64748b; }
+    .notification-container { position: relative; }
+
+    /* Content Area Scrollable Body */
+    .scrollable-body { flex: 1; overflow-y: auto; padding: 2rem; }
+    .content-wrapper { max-width: 80rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.container{
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    max-width:1200px;
+    margin:0 auto;
+    padding:28px;
+}
+
+/* ==========================
+   HERO PROFILE BANNER
+========================== */
+
+.profile-banner{
+    position:relative;
+
+    border-radius:var(--radius);
+
+    overflow:hidden;
+
+    margin-bottom:28px;
+}   
+
+.banner-overlay{
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(180deg,rgba(15,23,42,.75),rgba(15,23,42,.75));
+    z-index:1;
+}
+
+.banner-content{
+    position:relative;
+    z-index:2;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:28px;
+}
+
+.profile-left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+/* ==========================
+   PROFILE IMAGE
+========================== */
+
+.profile-image{
+    position:relative;
+}
+
+.profile-image img{
+    width:120px;
+    height:120px;
+
+    border-radius:999px;
+
+    object-fit:cover;
+
+    border:4px solid white;
+}
+
+.edit-avatar{
+    position:absolute;
+    bottom:0;
+    right:0;
+
+    width:36px;
+    height:36px;
+
+    border-radius:999px;
+
+    background:var(--primary);
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.edit-avatar:hover{
+    background:var(--primary-dark);
+}
+
+/* ==========================
+   PROFILE INFO
+========================== */
+
+.profile-info h1{
+    color:rgba(255,255,255,.92);
+    font-size:28px;
+    font-weight:700;
+}
+
+.profile-info h3{
+    color:rgba(255,255,255,.72);
+    font-size:16px;
+    font-weight:500;
+}
+
+.profile-badges{
+    display:flex;
+    gap:12px;
+
+    margin-top:8px;
+}
+
+.badge{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+    font-weight:700;
+}
+
+.verified{
+    background:rgba(59,130,246,.18);
+    color:#dbeafe;
+    border:1px solid rgba(59,130,246,.25);
+}
+
+.online{
+    background:rgba(34,197,94,.18);
+    color:#d1fae5;
+    border:1px solid rgba(34,197,94,.25);
+}
+
+/* ==========================
+   SAVE PROFILE BUTTON
+========================== */
+
+.save-profile-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    border:none;
+
+    background:var(--primary);
+    color:white;
+
+    padding:14px 18px;
+
+    border-radius:12px;
+
+    font-weight:700;
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.save-profile-btn:hover{
+    background:var(--primary-dark);
+}
+
+/* ==========================
+   GRID
+========================== */
+
+.content-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+}
+
+.left-column,
+.right-column{
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.card{
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    padding:28px;
+
+    box-shadow:var(--shadow);
+}
+
+.card-header{
+    margin-bottom:22px;
+}
+
+.card-header h2{
+    font-size:28px;
+}
+
+/* ==========================
+   FORMS
+========================== */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+
+    font-size:12px;
+    font-weight:700;
+
+    color:var(--muted);
+
+    margin-bottom:8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+
+    border:1px solid var(--border);
+
+    background:var(--bg);
+    color:var(--text);
+
+    padding:12px;
+
+    border-radius:12px;
+
+    font-size:14px;
+}
+.form-group textarea{
+    resize:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    outline:none;
+    border-color:var(--primary);
+}
+/* ==========================
+   PROFESSIONAL DETAILS
+========================== */
+
+.details-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.detail-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:14px 18px;
+
+    background:var(--bg);
+
+    border-radius:12px;
+}
+
+.detail-item span{
+    color:var(--muted);
+    font-size:14px;
+}   
+
+.detail-item strong{
+    font-size:15px;
+    font-weight:700;
+}
+
+.portfolio-btn{
+    width:100%;
+
+    border:none;
+
+    background:var(--primary);
+    color:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    font-weight:700;
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.portfolio-btn:hover{
+    background:var(--primary-dark);
+}
+
+/* ==========================
+   SECURITY
+========================== */
+
+.security-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+.security-top h2{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:20px;
+}
+
+.security-top p{
+    color:var(--muted);
+}
+
+.security-top button{
+    border:1px solid var(--border);
+
+    background:var(--bg);
+    color:var(--text);
+
+    padding:12px;
+
+    border-radius:12px;
+
+    font-weight:700;
+    font-size:14px;
+
+    cursor:pointer;
+
+    transition:.3s; 
+     
+}
+
+body.dark .security-top button{
+    background:var(--card);
+}
+
+.security-top button:hover{
+    border-color:var(--primary);
+}
+
+hr{
+    border:none;
+    border-top:1px solid var(--border);
+
+    margin-bottom:18px;
+}
+
+.session-title{
+    margin-bottom:18px;
+}
+
+/* ==========================
+   ACTIVE SESSIONS
+========================== */
+
+.session-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:14px 18px;
+
+    background:var(--bg);
+
+    border-radius:12px;
+
+    margin-bottom:12px;
+}
+.session-info{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.session-icon{
+    width:36px;
+    height:36px;
+
+    border-radius:999px;
+
+    background:#e2e8f0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:var(--muted);
+}
+
+body.dark .session-icon{
+    background:#334155;
+}
+
+.session-info h4{
+    font-size:15px;
+}
+
+.session-info p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.session-status{
+    font-size:12px;
+    font-weight:800;
+}
+
+.active{
+    color:var(--primary);
+}
+
+.revoke{
+    color:var(--danger);
+    cursor:pointer;
+}
+
+/* ==========================
+   PREFERENCES
+========================== */
+
+.preference-section{
+    margin-bottom:28px;
+}
+
+.preference-section label{
+    display:block;
+
+    font-size:12px;
+    font-weight:700;
+
+    color:var(--muted);
+
+    margin-bottom:12px;
+}
+
+.theme-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.theme-btn{
+    flex:1;
+
+    border:1px solid var(--border);
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    padding:12px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:700;
+}
+
+.theme-btn.active{
+    background:#eff6ff;
+    color:var(--primary);
+    border-color:#bfdbfe;
+}
+
+body.dark .theme-btn.active{
+    background:#1e3a8a;
+    color:white;
+}
+
+.toggle-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+/* ==========================
+   TOGGLE SWITCH
+========================== */
+
+.switch{
+    position:relative;
+    display:inline-block;
+
+    width:50px;
+    height:28px;
+}
+
+.switch input{
+    opacity:0;
+    width:0;
+    height:0;
+}
+
+.slider{
+    position:absolute;
+    inset:0;
+
+    cursor:pointer;
+
+    background:#cbd5e1;
+
+    border-radius:999px;
+
+    transition:.3s;
+}
+
+.slider::before{
+    content:"";
+
+    position:absolute;
+
+    width:22px;
+    height:22px;
+
+    left:3px;
+    top:3px;
+
+    border-radius:50%;
+
+    background:white;
+
+    transition:.3s;
+}
+
+.switch input:checked + .slider{
+    background:var(--primary);
+}
+
+.switch input:checked + .slider::before{
+    transform:translateX(22px);
+}
+
+/* ==========================
+   MODAL
+========================== */
+
+.modal{
+    position:fixed;
+    inset:0;
+
+    background:rgba(15,23,42,.75);
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    z-index:9999;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-content{
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    padding:28px;
+
+    width:100%;
+    max-width:480px;
+
+    animation:fadeUp .3s ease-in-out;
+}
+
+@keyframes fadeUp{
+    0%{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+.modal-header h2{
+    font-size:28px;
+}
+
+.modal-header button{
+    border:none;
+
+    background:var(--bg);
+    color:var(--text);
+
+    padding:8px;
+
+    border-radius:12px;
+
+    font-weight:700;
+    font-size:14px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+.save-password-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    border:none;
+
+    background:var(--primary);
+    color:white;
+
+    padding:14px 18px;
+
+    border-radius:12px;
+
+    font-weight:700;
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.save-password-btn:hover{
+    background:var(--primary-dark);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width:1024px){
+
+    .content-grid{
+        grid-template-columns:1fr;
+    }
+}
+@media (max-width:768px){
+
+    .container{
+        padding:18px;
+    }
+    .banner-content{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:18px;
+    }
+    .profile-left{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+    .save-profile-btn{
+        width:100%;
+    }
+}
+
+  </style>
+</head>
+<body class="text-slate-800">
+<script>
+    (function(){
+        try{
+            const logged = sessionStorage.getItem('admin_email') || localStorage.getItem('admin_email');
+            if(!logged){ window.location.href = './login.html'; }
+        }catch(e){ console.error(e); }
+    })();
+</script>
+<div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar custom-scrollbar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <span class="material-symbols-outlined">home</span>
+        </div>
+        <div class="brand-info">
+          <p>Admin Panel</p>
+          <h1>Property Hunt</h1>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">Dashboard</a>
+        <a href="properties.html" class="nav-item">Properties</a>
+        <a href="agent.html" class="nav-item">Agents</a>
+        <a href="booking.html" class="nav-item">Bookings</a>
+        <a href="transactions.html" class="nav-item">Transactions</a>
+      </nav>
+            <div class="sidebar-footer">
+                <button class="btn-add-property" type="button">Add Property</button>
+                <a class="btn-logout logoutBtn" href="#">Logout</a>
+            </div>
+    </aside>
+
+    <!-- Main Workspace Area Content -->
+    <main class="main-content">
+      <!-- Header Module -->
+      <header class="main-header">
+        <div class="header-title">
+          <p>Welcome back,</p>
+          <h2>Property Management</h2>
+        </div>
+        <div class="header-actions">
+          <div class="notification-container">
+            <button id="notificationBtn" class="icon-btn" aria-haspopup="true" aria-expanded="false">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <div id="notificationMenu" class="notification-menu hidden">
+              <div class="notification-menu-header">Notifications</div>
+              <a href="#" class="notification-item">
+                <div class="notification-title">New inquiry received</div>
+                <div class="notification-time">2m ago</div>
+              </a>
+              <a href="#" class="notification-item">
+                <div class="notification-title">Property approved</div>
+                <div class="notification-time">1h ago</div>
+              </a>
+              <a href="#" class="notification-item">
+                <div class="notification-title">New agent joined</div>
+                <div class="notification-time">Yesterday</div>
+              </a>
+            </div>
+          </div>
+          <button class="icon-btn">
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+          <div class="profile-container">
+            <button id="profileBtn" aria-haspopup="true" aria-expanded="false" class="profile-btn" style="background-image:url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80');"></button>
+                        <div id="profileMenu" class="profile-menu hidden">
+                            <a href="profile.html">My Profile</a>
+                            <a style="color: #f43f5e;" class="logoutBtn" href="#">Logout</a>
+                        </div>
+          </div>
+        </div>
+      </header>
+<div class="container">
+
+    <!-- HERO PROFILE -->
+    <section class="profile-banner">
+
+        <div class="banner-overlay"></div>
+
+        <div class="banner-content">
+
+            <div class="profile-left">
+
+                <div class="profile-image">
+
+                    <img
+                        id="avatarPreview"
+                        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43d?w=300"
+                        alt="Profile">
+
+                    <label class="edit-avatar">
+                        <span class="material-symbols-outlined">edit</span>
+                        <input
+                            type="file"
+                            id="avatarInput"
+                            accept="image/*"
+                            hidden>
+                    </label>
+
+                </div>
+
+                <div class="profile-info">
+
+                    <h1 id="profileName">
+                    </h1>
+
+                    <h3>
+                        Operations
+                    </h3>
+
+                    <div class="profile-badges">
+
+                        <span class="badge verified">
+                            <span class="material-symbols-outlined">check_circle</span>
+                            Verified Employee
+                        </span>
+
+                        <span class="badge online">
+                            Online
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button class="save-profile-btn" id="saveProfileBtn" type="button">
+                <span class="material-symbols-outlined">save</span>
+                Save Profile
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- CONTENT -->
+    <section class="content-grid">
+
+        <!-- LEFT COLUMN -->
+        <div class="left-column">
+
+            <!-- PERSONAL -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+                            <span class="material-symbols-outlined">person</span>
+                    </h2>
+
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>
+                                FULL NAME
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                value="">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                EMAIL ADDRESS
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                               >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                PHONE NUMBER
+                            </label>
+
+                            <input
+                                type="text"
+                                id="phone"
+                                >
+
+                        </div>
+
+                        <div class="form-group">
+
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- SECURITY -->
+            <div class="card">
+
+                <div class="security-top">
+                    <div>
+                        
+                        <h2>
+                            <span class="material-symbols-outlined">security</span>
+                            Security
+                        </h2>
+
+                    </div>
+
+                    <button id="changePasswordBtn" type="button">
+
+                        Update Password
+
+                    </button>
+
+                </div>
+
+                <hr>
+
+                <h3 class="session-title">
+
+                    Active Sessions
+
+                </h3>
+
+                <div id="sessionList">
+
+                    <!-- Dynamic Sessions -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-column">
+
+            <!-- PROFESSIONAL -->
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+                            <span class="material-symbols-outlined">work</span>
+                    </h2>
+
+                </div>
+
+                <div class="details-list">
+
+                    <div class="detail-item">
+
+                        <span>
+                            Employee ID
+                        </span>
+
+                        <strong>
+                            PM-89238
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>
+                            Department
+                        </span>
+
+                        <strong>
+                            Operations
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>
+                            Date Joined
+                        </span>
+
+                        <strong>
+                            Jan 12, 2019
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>
+                            Office Location
+                        </span>
+
+                        <strong>
+                            Manhattan HQ
+                        </strong>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PREFERENCES -->
+            <div class="card">
+
+                <div class="preference-section">
+
+                    <label>
+                        LANGUAGE
+                    </label>
+
+                    <select id="language">
+
+                        <option>
+                            English (United States)
+                        </option>
+
+                        <option>
+                            English (UK)
+                        </option>
+
+                        <option>
+                            Spanish
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="preference-section">
+
+                    <label>
+                        NOTIFICATIONS
+                    </label>
+
+                    <div class="toggle-item">
+
+                        <span>
+                            Email Notifications
+                        </span>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="emailNotify"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                    <div class="toggle-item">
+
+                        <span>
+                            SMS Alerts
+                        </span>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="smsNotify">
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                    <div class="toggle-item">
+
+                        <span>
+                            Browser Push
+                        </span>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="pushNotify"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div class="modal" id="passwordModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+                Update Password
+            </h2>
+
+            <button id="closeModal" type="button">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+        </div>
+
+        <form id="passwordForm">
+
+            <div class="form-group">
+
+                <label>
+                    Current Password
+                </label>
+
+                <input
+                    id="currentPassword"
+                    type="password"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    New Password
+                </label>
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Confirm Password
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="save-password-btn">
+
+                Update Password
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<script>
+// Robust profile and notification menu toggle: stop propagation, update aria, close on outside click or Escape
+(() => {
+  const profileBtn = document.getElementById('profileBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  const notificationBtn = document.getElementById('notificationBtn');
+  const notificationMenu = document.getElementById('notificationMenu');
+  if (!profileBtn || !profileMenu || !notificationBtn || !notificationMenu) return;
+
+  // Ensure initial aria state
+  if (!profileBtn.hasAttribute('aria-expanded')) profileBtn.setAttribute('aria-expanded', 'false');
+  if (!notificationBtn.hasAttribute('aria-expanded')) notificationBtn.setAttribute('aria-expanded', 'false');
+
+  // Prevent clicks inside menus from closing them
+  profileMenu.addEventListener('click', (e) => e.stopPropagation());
+  notificationMenu.addEventListener('click', (e) => e.stopPropagation());
+
+  // Toggle profile menu on button click
+  profileBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isHidden = profileMenu.classList.toggle('hidden');
+    const expanded = !profileMenu.classList.contains('hidden');
+    profileBtn.setAttribute('aria-expanded', expanded.toString());
+    if (!isHidden && !notificationMenu.classList.contains('hidden')) {
+      notificationMenu.classList.add('hidden');
+      notificationBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Toggle notifications menu on button click
+  notificationBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isHidden = notificationMenu.classList.toggle('hidden');
+    const expanded = !notificationMenu.classList.contains('hidden');
+    notificationBtn.setAttribute('aria-expanded', expanded.toString());
+    if (!isHidden && !profileMenu.classList.contains('hidden')) {
+      profileMenu.classList.add('hidden');
+      profileBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Click outside closes both menus
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!target.closest('#profileBtn') && !target.closest('#profileMenu') && !target.closest('#notificationBtn') && !target.closest('#notificationMenu')) {
+      if (!profileMenu.classList.contains('hidden')) {
+        profileMenu.classList.add('hidden');
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!notificationMenu.classList.contains('hidden')) {
+        notificationMenu.classList.add('hidden');
+        notificationBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // Close with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!profileMenu.classList.contains('hidden')) {
+        profileMenu.classList.add('hidden');
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!notificationMenu.classList.contains('hidden')) {
+        notificationMenu.classList.add('hidden');
+        notificationBtn.setAttribute('aria-expanded', 'false');
+      }
+      profileBtn.focus();
+    }
+  });
+})();
+</script>
+
+<script>
+// Password modal open/close and submit handling
+document.addEventListener('DOMContentLoaded', function(){
+    const changeBtn = document.getElementById('changePasswordBtn');
+    const modal = document.getElementById('passwordModal');
+    const closeModal = document.getElementById('closeModal');
+    const passwordForm = document.getElementById('passwordForm');
+    if (changeBtn && modal) {
+        changeBtn.addEventListener('click', function(){
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            const first = document.getElementById('currentPassword');
+            if (first && typeof first.focus === 'function') first.focus();
+        });
+    }
+    if (closeModal && modal) {
+        closeModal.addEventListener('click', function(){
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            passwordForm && passwordForm.reset();
+        });
+    }
+    // Close when clicking backdrop
+    if (modal) {
+        modal.addEventListener('click', function(e){
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                passwordForm && passwordForm.reset();
+            }
+        });
+    }
+
+    if (passwordForm) {
+        passwordForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            const current = document.getElementById('currentPassword').value;
+            const nw = document.getElementById('newPassword').value;
+            const cf = document.getElementById('confirmPassword').value;
+            if (!current || !nw || !cf) { alert('All fields are required'); return; }
+            if (nw !== cf) { alert('New passwords do not match'); return; }
+            if (nw.length < 6) { alert('Password must be at least 6 characters'); return; }
+
+            fetch('../backend/api_user.php?action=change_password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ current_password: current, new_password: nw, confirm_password: cf })
+            }).then(r => r.json()).then(data => {
+                if (data.success) {
+                    alert('Password updated successfully');
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    passwordForm.reset();
+                } else {
+                    alert(data.error || data.message || 'Failed to update password');
+                }
+            }).catch(err => { console.error(err); alert('Request failed'); });
+        });
+    }
+
+    // Close modal with Escape
+    document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')){
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            passwordForm && passwordForm.reset();
+        }
+    });
+  
+    // Auto-fill admin profile fields after login
+    (function loadAdminProfile(){
+        fetch('../backend/admin_user.php', { credentials: 'same-origin' })
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.success && data.user) {
+                    const u = data.user;
+                    // Fill fields where available
+                    const fullName = document.getElementById('fullName');
+                    const email = document.getElementById('email');
+                    const phone = document.getElementById('phone');
+                    const profileName = document.getElementById('profileName');
+                    if (fullName) fullName.value = u.username || '';
+                    if (email) email.value = u.email || '';
+                    if (profileName) profileName.textContent = u.username || u.email || 'Admin';
+                }
+            }).catch(err => {
+                // fallback: use stored admin_email/username if present
+                const storedEmail = sessionStorage.getItem('admin_email') || localStorage.getItem('admin_email');
+                const storedUser = sessionStorage.getItem('admin_username') || localStorage.getItem('admin_username');
+                const fullName = document.getElementById('fullName');
+                const email = document.getElementById('email');
+                const profileName = document.getElementById('profileName');
+                if (fullName && storedUser) fullName.value = storedUser;
+                if (email && storedEmail) email.value = storedEmail;
+                if (profileName) profileName.textContent = storedUser || storedEmail || 'Admin';
+            });
+    })();
+
+    // Logout handler: call backend, clear storage, redirect to login
+    function doLogout(){
+        fetch('../backend/admin_logout.php', { method: 'POST', credentials: 'same-origin' }).finally(() => {
+            try{ sessionStorage.removeItem('admin_email'); sessionStorage.removeItem('admin_username'); localStorage.removeItem('admin_email'); localStorage.removeItem('admin_username'); }catch(e){}
+            window.location.href = './login.html';
+        });
+    }
+
+    // Bind logout buttons
+    document.querySelectorAll('.logoutBtn').forEach(btn => {
+        btn.addEventListener('click', function(e){ e.preventDefault(); doLogout(); });
+    });
+});
+</script>
+
+</body></html>

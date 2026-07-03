@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>List Property - Property Hunt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e2736",
+                        "border-color": "#e5e7eb",
+                        "text-main": "#111318",
+                        "text-sub": "#6b7280",
+                    },
+                    fontFamily: {
+                        display: ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    animation: {
+                        fadeIn: "fadeIn 0.6s ease-in",
+                        slideUp: "slideUp 0.6s ease-out",
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: "Public Sans", sans-serif; }
+        .form-section {
+            transition: all 0.3s ease;
+        }
+        .form-section:hover {
+            box-shadow: 0 4px 12px rgba(19, 91, 236, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden font-display">
+
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-border-color bg-white dark:bg-background-dark px-10 py-3">
+    <a href="index.html" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+        <div class="text-primary size-8 flex items-center justify-center">
+            <span class="material-symbols-outlined !text-[32px]">real_estate_agent</span>
+        </div>
+        <h2 class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">property hunt</h2>
+    </a>
+    <div class="flex flex-1 justify-end gap-8">
+        <div class="hidden md:flex items-center gap-9">
+            <a class="text-text-main dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-text-main dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="agents.html">Agents</a>
+            <a class="text-text-main dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="properties.html">Properties</a>
+            <a class="text-primary font-medium text-sm leading-normal" href="list-property.html">List Property</a>
+        </div>
+        <!-- Cart button -->
+        <a href="cart.html" class="relative text-text-main dark:text-gray-200 hover:text-primary transition-colors">
+            <span class="material-symbols-outlined !text-[28px]">shopping_cart</span>
+            <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden"></span>
+        </a>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1">
+    <!-- Page Title -->
+    <div class="bg-gradient-to-br from-primary/10 to-primary/5 py-12 border-b border-border-color">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+            <h1 class="text-4xl md:text-5xl font-black text-text-main dark:text-white mb-2">List Your Property</h1>
+            <p class="text-text-sub dark:text-gray-300">Get your property in front of thousands of potential buyers</p>
+        </div>
+    </div>
+
+    <!-- Property Listing Form -->
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-12">
+        <form id="propertyForm" class="space-y-8">
+
+            <!-- Basic Information -->
+            <div class="form-section bg-white dark:bg-surface-dark rounded-lg border border-border-color p-6">
+                <h2 class="text-2xl font-bold mb-6 text-text-main dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined">info</span>
+                    Basic Information
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Property Title *</label>
+                        <input type="text" id="title" required
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="e.g., Beautiful 3BHK Apartment in South Delhi">
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Description</label>
+                        <textarea id="description" rows="4"
+                                  class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all resize-none"
+                                  placeholder="Describe your property, its features, and what makes it special..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Property Type *</label>
+                        <select id="propertyType" required
+                                class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                            <option value="">Select Type</option>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="flat">Flat</option>
+                            <option value="villa">Villa</option>
+                            <option value="plot">Plot</option>
+                            <option value="land">Land</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="office">Office</option>
+                            <option value="shop">Shop</option>
+                            <option value="warehouse">Warehouse</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Status</label>
+                        <select id="status"
+                                class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                            <option value="available">Available</option>
+                            <option value="under_construction">Under Construction</option>
+                            <option value="new_launch">New Launch</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Price (₹) *</label>
+                        <input type="number" id="price" required min="1"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="Enter price in rupees">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Currency</label>
+                        <select id="currency"
+                                class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                            <option value="INR">INR (₹)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Details -->
+            <div class="form-section bg-white dark:bg-surface-dark rounded-lg border border-border-color p-6">
+                <h2 class="text-2xl font-bold mb-6 text-text-main dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined">location_on</span>
+                    Location Details
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Full Address *</label>
+                        <textarea id="address" required rows="3"
+                                  class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all resize-none"
+                                  placeholder="Complete property address including landmark"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">City *</label>
+                        <input type="text" id="city" required
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="e.g., Mumbai">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">State *</label>
+                        <input type="text" id="state" required
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="e.g., Maharashtra">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">ZIP Code</label>
+                        <input type="text" id="zipCode"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="e.g., 400001">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Country</label>
+                        <input type="text" id="country" value="India"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Property Specifications -->
+            <div class="form-section bg-white dark:bg-surface-dark rounded-lg border border-border-color p-6">
+                <h2 class="text-2xl font-bold mb-6 text-text-main dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined">architecture</span>
+                    Property Specifications
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Bedrooms</label>
+                        <input type="number" id="bedrooms" min="0"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="0">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Bathrooms</label>
+                        <input type="number" id="bathrooms" min="0" step="0.5"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="0">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Square Feet</label>
+                        <input type="number" id="squareFeet" min="1"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="Area in sq ft">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Carpet Area (sqm)</label>
+                        <input type="number" id="carpetArea" min="1" step="0.01"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="Carpet area">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Super Area (sqm)</label>
+                        <input type="number" id="superArea" min="1" step="0.01"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="Super area">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Year Built</label>
+                        <input type="number" id="yearBuilt" min="1800" max="2030"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="e.g., 2020">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Lot Size (sq ft)</label>
+                        <input type="number" id="lotSize" min="1"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="Land area in sq ft">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Furnishing</label>
+                        <select id="furnishing"
+                                class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                            <option value="unfurnished">Unfurnished</option>
+                            <option value="semifurnished">Semi-furnished</option>
+                            <option value="fullyfurnished">Fully furnished</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Parking</label>
+                        <select id="parking"
+                                class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                            <option value="none">No Parking</option>
+                            <option value="open">Open Parking</option>
+                            <option value="covered">Covered Parking</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Possession Status</label>
+                        <select id="possessionStatus"
+                                class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                            <option value="ready_to_move">Ready to Move</option>
+                            <option value="under_construction">Under Construction</option>
+                            <option value="new_launch">New Launch</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Facing Direction</label>
+                        <select id="facing"
+                                class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                            <option value="">Select Direction</option>
+                            <option value="north">North</option>
+                            <option value="south">South</option>
+                            <option value="east">East</option>
+                            <option value="west">West</option>
+                            <option value="northeast">North East</option>
+                            <option value="northwest">North West</option>
+                            <option value="southeast">South East</option>
+                            <option value="southwest">South West</option>
+                        </select>
+                    </div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Floor Number (for apartments)</label>
+                        <input type="number" id="floorNumber" min="0"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="e.g., 5">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Total Floors</label>
+                        <input type="number" id="totalFloors" min="1"
+                               class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all"
+                               placeholder="e.g., 20">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features & Amenities -->
+            <div class="form-section bg-white dark:bg-surface-dark rounded-lg border border-border-color p-6">
+                <h2 class="text-2xl font-bold mb-6 text-text-main dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined">checklist</span>
+                    Features & Amenities
+                </h2>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="w-4 h-4 accent-primary rounded" data-feature="swimming_pool">
+                        <span class="text-sm">Swimming Pool</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="w-4 h-4 accent-primary rounded" data-feature="gym">
+                        <span class="text-sm">Gym</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="w-4 h-4 accent-primary rounded" data-feature="garden">
+                        <span class="text-sm">Garden</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="w-4 h-4 accent-primary rounded" data-feature="playground">
+                        <span class="text-sm">Playground</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="w-4 h-4 accent-primary rounded" data-feature="security">
+                        <span class="text-sm">24/7 Security</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="w-4 h-4 accent-primary rounded" data-feature="lift">
+                        <span class="text-sm">Lift</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="w-4 h-4 accent-primary rounded" data-feature="power_backup">
+                        <span class="text-sm">Power Backup</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" class="w-4 h-4 accent-primary rounded" data-feature="parking">
+                        <span class="text-sm">Parking</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Images Upload -->
+            <div class="form-section bg-white dark:bg-surface-dark rounded-lg border border-border-color p-6">
+                <h2 class="text-2xl font-bold mb-6 text-text-main dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined">photo_camera</span>
+                    Property Images
+                </h2>
+
+                <div class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center">
+                    <div class="space-y-4">
+                        <span class="material-symbols-outlined text-4xl text-gray-400">cloud_upload</span>
+                        <div>
+                            <p class="text-lg font-medium text-text-main dark:text-white">Upload Property Images</p>
+                            <p class="text-text-sub dark:text-gray-400">Select multiple images (JPG, PNG, max 5MB each)</p>
+                        </div>
+                        <input type="file" id="propertyImages" multiple accept="image/*"
+                               class="hidden">
+                        <button type="button" onclick="document.getElementById('propertyImages').click()"
+                                class="px-6 py-3 bg-primary hover:bg-blue-700 text-white rounded-lg font-medium transition-colors">
+                            Choose Images
+                        </button>
+                    </div>
+                </div>
+
+                <div id="imagePreview" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6"></div>
+            </div>
+
+            <!-- Legal Information -->
+            <div class="form-section bg-white dark:bg-surface-dark rounded-lg border border-border-color p-6">
+                <h2 class="text-2xl font-bold mb-6 text-text-main dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined">gavel</span>
+                    Legal Information
+                </h2>
+
+                <div class="space-y-4">
+                    <label class="flex items-center gap-3">
+                        <input type="checkbox" id="reraRegistered" class="w-5 h-5 accent-primary rounded">
+                        <span class="text-text-main dark:text-white">Property is RERA registered</span>
+                    </label>
+                    <!------property documents-->
+                        <div>
+                            <label class="block text-sm font-medium text-text-main dark:text-white mb-2">Upload Property Documents</label>
+                            <input type="file" id="propertyDocuments" multiple accept=".pdf,.doc,.docx"
+                                class="w-full px-4 py-3 border border-border-color rounded-lg bg-white dark:bg-surface-dark dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                            <p class="text-text-sub dark:text-gray-400 text-sm mt-1">Accepted formats: PDF, DOC, DOCX. Max size: 10MB each.</p>
+                        </div>
+
+                        <div id="documentPreview" class="space-y-2 mt-4"></div>
+
+
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-blue-500">info</span>
+                            <div>
+                                <h4 class="font-semibold text-blue-800 dark:text-blue-200">Important Notice</h4>
+                                <p class="text-sm text-blue-700 dark:text-blue-300 mt-1">
+                                    By listing your property, you confirm that you have the legal right to sell/rent this property
+                                    and all information provided is accurate. Property Hunt is not responsible for any legal disputes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-center">
+                <button type="submit" class="px-12 py-4 bg-primary hover:bg-blue-700 text-white text-lg font-bold rounded-lg transition-colors shadow-lg hover:shadow-xl">
+                    <span class="material-symbols-outlined inline mr-2">add_circle</span>
+                    List My Property
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-background-light dark:bg-background-dark border-t border-border-color mt-16">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-12">
+        <p class="text-sm text-text-sub dark:text-gray-400">© 2026 Property Hunt. All rights reserved.</p>
+    </div>
+</footer>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script>
+// Image preview functionality
+document.getElementById('propertyImages').addEventListener('change', function(e) {
+    const preview = document.getElementById('imagePreview');
+    preview.innerHTML = '';
+
+    Array.from(e.target.files).forEach((file, index) => {
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const div = document.createElement('div');
+                div.className = 'relative';
+                div.innerHTML = `
+                    <img src="${e.target.result}" class="w-full h-32 object-cover rounded-lg">
+                    <button type="button" onclick="removeImage(${index})"
+                            class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600">
+                        ×
+                    </button>
+                `;
+                preview.appendChild(div);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+});
+
+function removeImage(index) {
+    const input = document.getElementById('propertyImages');
+    const files = Array.from(input.files);
+    files.splice(index, 1);
+
+    // Create new FileList
+    const dt = new DataTransfer();
+    files.forEach(file => dt.items.add(file));
+    input.files = dt.files;
+
+    // Trigger change event to update preview
+    input.dispatchEvent(new Event('change'));
+}
+
+// Document preview functionality
+document.getElementById('propertyDocuments').addEventListener('change', function(e) {
+    const preview = document.getElementById('documentPreview');
+    preview.innerHTML = '';
+
+    Array.from(e.target.files).forEach((file, index) => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg';
+        div.innerHTML = `
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-blue-500">description</span>
+                <div>
+                    <p class="text-sm font-medium text-text-main dark:text-white">${file.name}</p>
+                    <p class="text-xs text-text-sub dark:text-gray-400">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                </div>
+            </div>
+            <button type="button" onclick="removeDocument(${index})"
+                    class="text-red-500 hover:text-red-700">
+                <span class="material-symbols-outlined">delete</span>
+            </button>
+        `;
+        preview.appendChild(div);
+    });
+});
+
+function removeDocument(index) {
+    const input = document.getElementById('propertyDocuments');
+    const files = Array.from(input.files);
+    files.splice(index, 1);
+
+    // Create new FileList
+    const dt = new DataTransfer();
+    files.forEach(file => dt.items.add(file));
+    input.files = dt.files;
+
+    // Trigger change event to update preview
+    input.dispatchEvent(new Event('change'));
+}
+
+// Form submission
+document.getElementById('propertyForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Check if user is logged in
+    const userEmail = localStorage.getItem('userEmail');
+    if (!userEmail) {
+        showNotification('❗ Please login to list your property', 'error');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // Show loading
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ Listing Property...';
+
+    try {
+        // Get user ID from email first
+        const userResponse = await fetch(`backend/api_properties.php?user_email=${encodeURIComponent(userEmail)}`);
+        const userData = await userResponse.json();
+        
+        if (!userData.success || !userData.user_id) {
+            showNotification('❗ Unable to verify user account', 'error');
+            return;
+        }
+
+        // Collect form data
+        const formData = new FormData();
+
+        // Add user ID
+        formData.append('owner_id', userData.user_id);
+
+        // Basic info
+        formData.append('title', document.getElementById('title').value);
+        formData.append('description', document.getElementById('description').value);
+        formData.append('property_type', document.getElementById('propertyType').value);
+        formData.append('status', document.getElementById('status').value);
+        formData.append('price', document.getElementById('price').value);
+        formData.append('currency', document.getElementById('currency').value);
+
+        // Location
+        formData.append('address', document.getElementById('address').value);
+        formData.append('city', document.getElementById('city').value);
+        formData.append('state', document.getElementById('state').value);
+        formData.append('zip_code', document.getElementById('zipCode').value);
+        formData.append('country', document.getElementById('country').value);
+
+        // Specifications
+        const bedrooms = document.getElementById('bedrooms').value;
+        const bathrooms = document.getElementById('bathrooms').value;
+        const squareFeet = document.getElementById('squareFeet').value;
+        const carpetArea = document.getElementById('carpetArea').value;
+        const superArea = document.getElementById('superArea').value;
+        const yearBuilt = document.getElementById('yearBuilt').value;
+        const lotSize = document.getElementById('lotSize').value;
+        const floorNumber = document.getElementById('floorNumber').value;
+        const totalFloors = document.getElementById('totalFloors').value;
+
+        if (bedrooms) formData.append('bedrooms', bedrooms);
+        if (bathrooms) formData.append('bathrooms', bathrooms);
+        if (squareFeet) formData.append('square_feet', squareFeet);
+        if (carpetArea) formData.append('carpet_area_sqm', carpetArea);
+        if (superArea) formData.append('super_area_sqm', superArea);
+        if (yearBuilt) formData.append('year_built', yearBuilt);
+        if (lotSize) formData.append('lot_size_sqft', lotSize);
+        if (floorNumber) formData.append('floor_number', floorNumber);
+        if (totalFloors) formData.append('total_floors', totalFloors);
+
+        formData.append('furnishing', document.getElementById('furnishing').value);
+        formData.append('parking', document.getElementById('parking').value);
+        formData.append('facing', document.getElementById('facing').value);
+        formData.append('possession_status', document.getElementById('possessionStatus').value);
+
+        // Features
+        const features = [];
+        document.querySelectorAll('input[data-feature]:checked').forEach(checkbox => {
+            features.push(checkbox.getAttribute('data-feature'));
+        });
+        formData.append('features', JSON.stringify(features));
+
+        // Legal info
+        formData.append('rera_registered', document.getElementById('reraRegistered').checked ? '1' : '0');
+
+        // Images
+        const imageInput = document.getElementById('propertyImages');
+        if (imageInput.files.length > 0) {
+            for (let i = 0; i < imageInput.files.length; i++) {
+                formData.append('images[]', imageInput.files[i]);
+            }
+        }
+
+        // Documents
+        const documentInput = document.getElementById('propertyDocuments');
+        if (documentInput.files.length > 0) {
+            for (let i = 0; i < documentInput.files.length; i++) {
+                formData.append('documents[]', documentInput.files[i]);
+            }
+        }
+
+        // Submit to API
+        const response = await fetch('backend/api_properties.php', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            showNotification('✅ Property listed successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = 'properties.html';
+            }, 2000);
+        } else {
+            showNotification('❗ ' + (result.message || 'Failed to list property'), 'error');
+        }
+
+    } catch (error) {
+        console.error('Error:', error);
+        showNotification('❗ Network error. Please try again.', 'error');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+});
+
+// Notification function
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 16px 24px;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        z-index: 9999;
+        animation: slideInRight 0.3s ease-out;
+    `;
+
+    if (type === 'success') {
+        notification.style.backgroundColor = '#10b981';
+    } else if (type === 'error') {
+        notification.style.backgroundColor = '#ef4444';
+    } else if (type === 'warning') {
+        notification.style.backgroundColor = '#f59e0b';
+    } else {
+        notification.style.backgroundColor = '#3b82f6';
+    }
+
+    notification.textContent = message;
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+</script>
+
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\cheta\Desktop\property hunt\web\list-property.html

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Order Successful - Property Hunt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "primary-dark": "#0e45b5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e2736",
+                        "border-color": "#e5e7eb",
+                        "text-main": "#111318",
+                        "text-sub": "#6b7280",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    animation: {
+                        fadeIn: "fadeIn 0.6s ease-in",
+                        slideUp: "slideUp 0.6s ease-out",
+                        bounce: "bounce 0.6s ease-in-out",
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        bounce: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.1)' }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: "Public Sans", sans-serif; }
+    </style>
+</head>
+<script src="js/auth.js"></script>
+<script src="js/animations.js"></script>
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden font-display">
+
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-[#2a3140] bg-white dark:bg-background-dark px-10 py-3">
+    <a href="index.html" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+        <div class="text-primary size-8 flex items-center justify-center">
+            <span class="material-symbols-outlined !text-[32px]">real_estate_agent</span>
+        </div>
+        <h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">property hunt</h2>
+    </a>
+    <div class="flex flex-1 justify-end gap-8">
+        <div class="hidden md:flex items-center gap-9">
+            <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="buy.html">Buy</a>
+            <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="properties.html">Properties</a>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 flex items-center justify-center py-20">
+    <div class="max-w-[600px] w-full px-6 text-center animate-slideUp">
+        <!-- Success Icon -->
+        <div class="mb-6 flex justify-center">
+            <div class="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center animate-bounce">
+                <span class="material-symbols-outlined !text-6xl text-green-500">check_circle</span>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <h1 class="text-4xl md:text-5xl font-black text-[#111318] dark:text-white mb-4">
+            Order Confirmed!
+        </h1>
+        
+        <p class="text-xl text-gray-600 dark:text-gray-300 mb-2">
+            Your property purchase is being processed.
+        </p>
+        
+        <p class="text-gray-500 dark:text-gray-400 mb-8">
+            You will receive a confirmation email shortly with all the details about your properties.
+        </p>
+
+        <!-- Order Details Box -->
+        <div class="bg-white dark:bg-[#1e2736] rounded-lg border border-[#f0f2f4] dark:border-[#2a3140] p-8 mb-8">
+            <div class="space-y-4">
+                <div class="flex items-center justify-center gap-3 text-lg">
+                    <span class="material-symbols-outlined text-green-500">fact_check</span>
+                    <span class="font-semibold text-[#111318] dark:text-white">Order has been placed successfully</span>
+                </div>
+                <div class="flex items-center justify-center gap-3 text-lg">
+                    <span class="material-symbols-outlined text-green-500">mail</span>
+                    <span class="font-semibold text-[#111318] dark:text-white">Confirmation email sent</span>
+                </div>
+                <div class="flex items-center justify-center gap-3 text-lg">
+                    <span class="material-symbols-outlined text-blue-500">schedule</span>
+                    <span class="font-semibold text-[#111318] dark:text-white">Processing in progress</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mb-8">
+            <h3 class="font-bold text-lg mb-3 text-[#111318] dark:text-white">What's Next?</h3>
+            <ol class="text-left space-y-2 text-gray-700 dark:text-gray-300">
+                <li class="flex gap-3">
+                    <span class="font-bold text-primary">1.</span>
+                    <span>Check your email for the order confirmation</span>
+                </li>
+                <li class="flex gap-3">
+                    <span class="font-bold text-primary">2.</span>
+                    <span>Our team will contact you to verify details</span>
+                </li>
+                <li class="flex gap-3">
+                    <span class="font-bold text-primary">3.</span>
+                    <span>Schedule property inspections and documentation</span>
+                </li>
+                <li class="flex gap-3">
+                    <span class="font-bold text-primary">4.</span>
+                    <span>Complete the legal formalities and handover</span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-3">
+            <a href="properties.html" class="block w-full bg-primary hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition-colors">
+                <span class="material-symbols-outlined inline mr-2">shopping_bag</span>
+                Continue Shopping
+            </a>
+            <a href="profile.html" class="block w-full border border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-lg font-bold transition-colors">
+                <span class="material-symbols-outlined inline mr-2">person</span>
+                View My Orders
+            </a>
+            <a href="index.html" class="block w-full text-gray-600 dark:text-gray-400 hover:text-primary px-6 py-3 rounded-lg font-semibold transition-colors">
+                <span class="material-symbols-outlined inline mr-2">home</span>
+                Back to Home
+            </a>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#f0f2f4] dark:bg-[#1a2230] border-t border-[#e0e2e4] dark:border-[#2a3140] mt-16">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-12">
+        <p class="text-sm text-gray-600 dark:text-gray-400">© 2026 Property Hunt. All rights reserved.</p>
+    </div>
+</footer>
+
+</div>
+
+</body>
+</html>

@@ -35,16 +35,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $data['password'];
     $confirm = $data['confirm'];
     
+    // Validate name (2-100 characters)
+    if (strlen($name) < 2 || strlen($name) > 100) {
+        echo json_encode(['success' => false, 'message' => 'Name must be 2-100 characters']);
+        exit;
+    }
+    
+    // Validate email format
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo json_encode(['success' => false, 'message' => 'Invalid email format']);
+        exit;
+    }
+    
     // Validate password match
     if ($password !== $confirm) {
         echo json_encode(['success' => false, 'message' => 'Passwords do not match']);
         exit;
     }
     
-    // Validate password length
+    // Validate password length (minimum 6 characters)
     if (strlen($password) < 6) {
         echo json_encode(['success' => false, 'message' => 'Password must be at least 6 characters']);
         exit;
+    }
+    
+    // Validate password has at least one number
+    if (!preg_match('/\d/', $password)) {
+        echo json_encode(['success' => false, 'message' => 'Password must contain at least one number']);
+        exit;
+    }
+    
+    // Validate phone if provided (10 digits)
+    $phone = isset($data['phone']) ? trim($data['phone']) : '';
+    if ($phone !== '') {
+        $phoneDigits = preg_replace('/\D/', '', $phone);
+        if (strlen($phoneDigits) !== 10) {
+            echo json_encode(['success' => false, 'message' => 'Phone number must be 10 digits']);
+            exit;
+        }
+        $phone = $phoneDigits;
     }
     
     // Check if email already exists
@@ -60,12 +89,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $checkEmail->close();
     
-    // Hash password (use password_hash for production)
+    // Hash password (use password_hash for secure storage)
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
     
-    // Insert user
-    $stmt = $conn->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
-    $stmt->bind_param("sss", $name, $email, $hashedPassword);
+    // Insert user (include phone)
+    $stmt = $conn->prepare("INSERT INTO users (name, email, password, phone) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param("ssss", $name, $email, $hashedPassword, $phone);
     
     if ($stmt->execute()) {
         echo json_encode([

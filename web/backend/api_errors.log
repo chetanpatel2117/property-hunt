@@ -1,0 +1,162 @@
+[08-Apr-2026 20:32:46 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:152
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(152): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 152
+[08-Apr-2026 20:32:46 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:152
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(152): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 152
+[08-Apr-2026 20:32:47 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:152
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(152): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 152
+[08-Apr-2026 20:32:47 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:152
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(152): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 152
+[08-Apr-2026 20:32:49 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:110
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(110): mysqli->query('SELECT id FROM ...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(62): addToCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 110
+[08-Apr-2026 20:33:57 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:110
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(110): mysqli->query('SELECT id FROM ...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(62): addToCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 110
+[08-Apr-2026 20:34:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:152
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(152): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 152
+[08-Apr-2026 20:34:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:152
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(152): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 152
+[08-Apr-2026 20:34:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:152
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(152): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 152
+[08-Apr-2026 20:34:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:152
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(152): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 152
+[08-Apr-2026 20:36:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:04 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:04 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:04 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:04 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:05 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:110
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(110): mysqli->query('SELECT id FROM ...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(62): addToCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 110
+[08-Apr-2026 20:36:09 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:09 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:09 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:36:09 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:37:08 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:37:08 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:37:08 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157
+[08-Apr-2026 20:37:08 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'property hunt.shopping_cart' doesn't exist in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php:157
+Stack trace:
+#0 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(157): mysqli->query('SELECT sc.id, s...')
+#1 C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php(68): getCart(Object(mysqli), 3)
+#2 {main}
+  thrown in C:\Users\cheta\Desktop\project\property hunt\web\backend\api_cart.php on line 157

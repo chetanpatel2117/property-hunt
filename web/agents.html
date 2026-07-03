@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Our Agents - Property Hunt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: "Public Sans", sans-serif;
+            background-color: #f6f6f8;
+            color: #111318;
+        }
+        
+        html.dark body {
+            background-color: #101622;
+            color: #ffffff;
+        }
+        
+        :root {
+            --primary: #135bec;
+            --primary-dark: #0e45b5;
+            --bg-light: #f6f6f8;
+            --bg-dark: #101622;
+            --surface-light: #ffffff;
+            --surface-dark: #1e2736;
+            --border: #e5e7eb;
+            --text-main: #111318;
+            --text-sub: #6b7280;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f2f4;
+            background-color: var(--surface-light);
+            padding: 12px 40px;
+        }
+        
+        html.dark header {
+            border-bottom-color: #2a3140;
+            background-color: var(--bg-dark);
+        }
+        
+        header a { text-decoration: none; }
+        
+        .logo { display: flex; align-items: center; gap: 16px; cursor: pointer; }
+        .logo:hover { opacity: 0.8; }
+        
+        .logo-icon {
+            color: var(--primary);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text {
+            color: var(--text-main);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+        }
+        
+        html.dark .logo-text { color: #ffffff; }
+        
+        .nav-right { display: flex; flex: 1; justify-content: flex-end; gap: 32px; }
+        
+        .nav-menu { display: none; align-items: center; gap: 36px; }
+        
+        @media (min-width: 768px) {
+            .nav-menu { display: flex; }
+        }
+        
+        .nav-menu a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        html.dark .nav-menu a:not(.active) { color: #d1d5db; }
+        .nav-menu a.active { color: var(--primary); }
+        .nav-menu a:hover { color: var(--primary); }
+        
+        .contact-btn {
+            min-width: 84px;
+            cursor: pointer;
+            padding: 10px 16px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-btn:hover { background-color: #0e45b5; }
+        
+        main { flex: 1; }
+        
+        .hero {
+            width: 100%;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 16px;
+            background: linear-gradient(135deg, rgba(19, 91, 236, 0.1) 0%, rgba(19, 91, 236, 0.05) 100%);
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .hero h1 {
+            color: var(--text-main);
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -0.033em;
+            line-height: 1.2;
+        }
+        
+        @media (min-width: 768px) {
+            .hero h1 { font-size: 64px; }
+        }
+        
+        html.dark .hero h1 { color: #ffffff; }
+        
+        .highlight-text {
+            background: linear-gradient(135deg, #135bec, #0e45b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            color: #6b7280;
+            font-size: 18px;
+            font-weight: 400;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 768px) {
+            .hero p { font-size: 20px; }
+        }
+        
+        html.dark .hero p { color: #d1d5db; }
+        
+        .agents-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 16px 24px 64px;
+        }
+        
+        @media (min-width: 768px) {
+            .agents-section { padding: 64px 40px; }
+        }
+        
+        .agents-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        @media (min-width: 768px) {
+            .agents-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (min-width: 1024px) {
+            .agents-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        
+        .agent-card {
+            background-color: var(--surface-light);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f0f2f4;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: slideUp 0.6s ease-out backwards;
+        }
+        
+        html.dark .agent-card {
+            background-color: var(--surface-dark);
+            border-color: #2a3140;
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(19, 91, 236, 0.3);
+        }
+        
+        .agent-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(19, 91, 236, 0.1) 0%, rgba(19, 91, 236, 0.05) 100%);
+        }
+        
+        .agent-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .agent-card:hover .agent-image { transform: scale(1.05); }
+        
+        .agent-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            background-color: var(--primary);
+            color: white;
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        .agent-content { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+        
+        .agent-header { }
+        
+        .agent-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+        
+        html.dark .agent-name { color: #ffffff; }
+        
+        .agent-agency {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .agent-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+        }
+        
+        .tag-spec {
+            background-color: #dbeafe;
+            color: var(--primary);
+        }
+        
+        html.dark .tag-spec {
+            background-color: rgba(30, 58, 138, 0.3);
+            color: #60a5fa;
+        }
+        
+        .tag-exp {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+        
+        html.dark .tag-exp {
+            background-color: rgba(20, 83, 45, 0.3);
+            color: #4ade80;
+        }
+        
+        .agent-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding: 16px 0;
+            border-top: 1px solid #f0f2f4;
+            border-bottom: 1px solid #f0f2f4;
+        }
+        
+        html.dark .agent-stats {
+            border-top-color: #2a3140;
+            border-bottom-color: #2a3140;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+        
+        html.dark .stat-label { color: #9ca3af; }
+        
+        .agent-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .contact-link {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-link:hover { background-color: #0e45b5; }
+        
+        .contact-phone {
+            font-size: 12px;
+            color: #9ca3af;
+            text-align: center;
+        }
+        
+        html.dark .contact-phone { color: #9ca3af; }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        .main-wrapper {
+            display: flex;
+            height: auto;
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<script src="js/animations.js"></script>
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white">
+<div class="main-wrapper">
+    <!-- Top Navigation -->
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <span class="material-symbols-outlined" style="font-size: 32px;">real_estate_agent</span>
+            </div>
+            <h2 class="logo-text">property hunt</h2>
+        </a>
+        <div class="nav-right">
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="agents.html" class="active">Agents</a>
+                <a href="buy.html">Buy</a>
+                <a href="properties.html">Properties</a>
+                <button class="contact-btn">Contact</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Meet Our <span class="highlight-text">Expert Agents</span></h1>
+                <p>Work with experienced professionals who know your market inside and out.</p>
+            </div>
+        </div>
+
+        <!-- Agents Grid -->
+        <div class="agents-section">
+            <div class="agents-grid" id="agentsContainer">
+                <!-- Agent cards will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+    async function loadAgents() {
+        try {
+            const response = await fetch('backend/api_agents.php');
+            const data = await response.json();
+
+            if (data.success && data.agents.length > 0) {
+                const container = document.getElementById('agentsContainer');
+                container.innerHTML = '';
+
+                data.agents.forEach((agent, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'agent-card';
+                    card.style.animationDelay = (index * 0.1) + 's';
+
+                    const avgRating = agent.avg_rating || 0;
+
+                    card.innerHTML = `
+                        <div class="agent-image-container">
+                            <img src="${agent.avatar_url || 'https://via.placeholder.com/400'}"
+                                 alt="${agent.name}"
+                                 class="agent-image" />
+                            <div class="agent-badge">
+                                ⭐ ${avgRating}/5
+                            </div>
+                        </div>
+                        <div class="agent-content">
+                            <div class="agent-header">
+                                <h3 class="agent-name">${agent.name}</h3>
+                                <p class="agent-agency">${agent.agency_name || 'Independent Agent'}</p>
+                            </div>
+
+                            <div class="agent-tags">
+                                <span class="tag tag-spec">${agent.specialization || 'Residential'}</span>
+                                <span class="tag tag-exp">${agent.experience_years} yrs exp.</span>
+                            </div>
+
+                            <div class="agent-stats">
+                                <div class="stat">
+                                    <p class="stat-value">${agent.active_listings}</p>
+                                    <p class="stat-label">Active Listings</p>
+                                </div>
+                                <div class="stat">
+                                    <p class="stat-value">${agent.total_sales}</p>
+                                    <p class="stat-label">Successful Sales</p>
+                                </div>
+                            </div>
+
+                            <div class="agent-contact">
+                                <a href="mailto:${agent.email}" class="contact-link">Contact Agent</a>
+                                <p class="contact-phone">📱 ${agent.phone || 'N/A'}</p>
+                            </div>
+                        </div>
+                    `;
+
+                    container.appendChild(card);
+                });
+            }
+        } catch (error) {
+            console.error('Error loading agents:', error);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadAgents);
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Properties - Property Hunt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "primary-dark": "#0e45b5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e2736",
+                        "border-color": "#e5e7eb",
+                        "text-main": "#111318",
+                        "text-sub": "#6b7280",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    animation: {
+                        fadeIn: "fadeIn 0.6s ease-in",
+                        slideUp: "slideUp 0.6s ease-out",
+                        pulse2: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: "Public Sans", sans-serif; }
+        .property-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .property-card:hover {
+            transform: translateY(-16px);
+            box-shadow: 0 30px 60px rgba(19, 91, 236, 0.25);
+        }
+        .property-card:hover .property-image {
+            filter: brightness(1.1);
+        }
+        .property-image {
+            transition: filter 0.4s ease;
+        }
+        .featured-badge {
+            animation: pulse 2s infinite;
+        }
+        .highlight-text {
+            background: linear-gradient(135deg, #135bec, #0e45b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/animations.js"></script>
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden font-display">
+
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-[#2a3140] bg-white dark:bg-background-dark px-10 py-3">
+    <a href="index.html" class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+        <div class="text-primary size-8 flex items-center justify-center">
+            <span class="material-symbols-outlined !text-[32px]">real_estate_agent</span>
+        </div>
+        <h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">property hunt</h2>
+    </a>
+    <div class="flex flex-1 justify-end gap-8">
+        <div class="hidden md:flex items-center gap-9">
+            <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-[#111318] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="agents.html">Agents</a>
+            <a class="text-primary font-medium text-sm leading-normal" href="buy.html">Buy</a>
+            <a class="text-primary font-medium text-sm leading-normal" href="properties.html">Properties</a>
+            <button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-blue-700 transition-colors">
+                <span class="truncate">Contact</span>
+            </button>
+            <!-- Cart button -->
+            <a href="cart.html" class="relative text-[#111318] dark:text-gray-200 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined !text-[28px]">shopping_cart</span>
+                <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden"></span>
+            </a>
+           <div class="relative">
+    <button id="profileBtn" class="size-10 rounded-full bg-cover bg-center border border-gray-300 cursor-pointer hover:ring-2 hover:ring-primary transition-all" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiZrLqcJ5H7Ve2NAFgV8ydPRKT4pHw__RJD3sgdEs88mlL-rmMe7oh1Z6nDwQuw52sQFqqpsgmlaERlqyCUbfRWBR9FZmLnEY2qFdkzgAR8S-EiAszOw8_NFYyJFfuHBaJRZrY2qYBS5LBYwcPAkgoCsAzENsRAhbpnIA-T2NoEf5aXTcAz78Wiq5zrqPF-peAJRKVGXIXHVqIY-8_AT8dTNnokWJoiRz5YQgxAREVgwC3WnhtGOuAE7H-KWeByflPETLXeh6HWRjg');"></button>
+    <div id="profileMenu" class="absolute right-0 mt-2 w-48 bg-white dark:bg-[#1e2736] rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 hidden">
+        <a class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" href="profile.html">My Profile</a>
+        <hr class="border-gray-200 dark:border-gray-700 my-1">
+        <button id="navLoginLink" onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700">login</button>
+    </div>
+</div>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1">
+<!-- Hero Section -->
+<div class="w-full relative">
+    <div class="min-h-[300px] flex flex-col items-center justify-center px-4 py-16 bg-gradient-to-br from-primary/10 to-primary/5">
+        <div class="relative z-10 w-full max-w-[960px] flex flex-col gap-6 text-center">
+            <h1 class="text-[#111318] dark:text-white text-5xl md:text-6xl font-black leading-tight tracking-[-0.033em]">
+                Find Your Dream <span class="highlight-text">Property</span>
+            </h1>
+            <p class="text-gray-600 dark:text-gray-300 text-lg font-normal">Explore thousands of hand-picked properties</p>
+        </div>
+    </div>
+</div>
+
+<!-- Filters Section -->
+<div class="bg-white dark:bg-[#1e2736] border-b border-[#f0f2f4] dark:border-[#2a3140] sticky top-20 z-40">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <input type="text" id="cityFilter" placeholder="City" 
+                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+            <select id="typeFilter" class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all">
+                <option value="">All Types</option>
+                <option value="house">House</option>
+                <option value="apartment">Apartment</option>
+                <option value="condo">Condo</option>
+                <option value="townhouse">Townhouse</option>
+            </select>
+            <input type="number" id="minPrice" placeholder="Min Price" 
+                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+            <input type="number" id="maxPrice" placeholder="Max Price" 
+                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#101622] dark:text-white focus:ring-2 focus:ring-primary outline-none transition-all" />
+        </div>
+        <button onclick="applyFilters()" class="mt-4 w-full md:w-auto bg-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+            <span class="material-symbols-outlined inline mr-2">search</span>Search Properties
+        </button>
+    </div>
+</div>
+
+<!-- Properties Grid -->
+<div class="max-w-[1200px] mx-auto w-full px-6 md:px-10 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="propertiesContainer">
+        <!-- Property cards will be loaded here -->
+    </div>
+</div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#f0f2f4] dark:bg-[#1a2230] border-t border-[#e0e2e4] dark:border-[#2a3140] mt-16">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-12">
+        <p class="text-sm text-gray-600 dark:text-gray-400">© 2026 Property Hunt. All rights reserved.</p>
+    </div>
+</footer>
+
+</div>
+
+<script>
+let allProperties = [];
+
+async function loadProperties() {
+    try {
+        const response = await fetch('backend/api_properties.php');
+        const data = await response.json();
+        
+        if (data.success) {
+            allProperties = data.properties || [];
+            displayProperties(allProperties);
+        }
+    } catch (error) {
+        console.error('Error loading properties:', error);
+    }
+}
+
+function displayProperties(properties) {
+    const container = document.getElementById('propertiesContainer');
+    container.innerHTML = '';
+    
+    if (properties.length === 0) {
+        container.innerHTML = '<p class="col-span-full text-center text-gray-500">No properties found.</p>';
+        return;
+    }
+    
+    properties.forEach((prop, index) => {
+        const card = document.createElement('div');
+        card.className = 'property-card group flex flex-col rounded-xl overflow-hidden bg-white dark:bg-[#1e2736] shadow-sm border border-[#f0f2f4] dark:border-[#2a3140]';
+        card.style.animation = `slideUp 0.6s ease-out ${index * 0.08}s backwards`;
+        
+        const image = prop.thumbnail_image || (prop.images && prop.images[0]) || 'https://via.placeholder.com/400x300';
+        const priceStr = prop.price.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+        
+        card.innerHTML = `
+            <div class="relative w-full aspect-[4/3] overflow-hidden">
+                ${prop.featured ? '<div class="absolute top-4 left-4 z-10 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full featured-badge">⭐ Featured</div>' : ''}
+                <img src="${image}" alt="${prop.title}" class="property-image w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex flex-col gap-3 flex-1">
+                <div class="flex justify-between items-start">
+                    <h3 class="text-xl font-bold text-[#111318] dark:text-white">${priceStr}</h3>
+                    <button class="text-gray-400 hover:text-red-500 transition-colors">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </button>
+                </div>
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm font-semibold">${prop.title}</p>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-1">
+                        <span class="material-symbols-outlined inline text-sm">location_on</span>
+                        ${prop.city}${prop.state ? ', ' + prop.state : ''}
+                    </p>
+                </div>
+                <div class="h-px bg-gray-100 dark:bg-gray-700"></div>
+                <div class="flex items-center justify-between text-gray-500 dark:text-gray-400 text-sm flex-wrap gap-2">
+                    ${prop.bedrooms ? `<div class="flex items-center gap-1"><span class="material-symbols-outlined text-lg">bed</span><span>${prop.bedrooms} Beds</span></div>` : ''}
+                    ${prop.bathrooms ? `<div class="flex items-center gap-1"><span class="material-symbols-outlined text-lg">bathtub</span><span>${prop.bathrooms} Baths</span></div>` : ''}
+                    ${prop.square_feet ? `<div class="flex items-center gap-1"><span class="material-symbols-outlined text-lg">square_foot</span><span>${prop.square_feet.toLocaleString()} sqft</span></div>` : ''}
+                </div>
+                <div class="flex gap-2 mt-auto">
+                    <button onclick="addToCart({id: ${prop.id}, title: '${prop.title.replace(/'/g, "\\'")}', price: ${prop.price}, city: '${prop.city}', thumbnail_image: '${(prop.thumbnail_image || (prop.images && prop.images[0]) || '').replace(/'/g, "\\'")}', images: []}, this)" class="flex-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-[#111318] dark:text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-base">shopping_cart</span>
+                        Add to Cart
+                    </button>
+                    <button onclick="buyNow({id: ${prop.id}, title: '${prop.title.replace(/'/g, "\\'")}', price: ${prop.price}, city: '${prop.city}', thumbnail_image: '${(prop.thumbnail_image || (prop.images && prop.images[0]) || '').replace(/'/g, "\\'")}', images: []}, this)" class="flex-1 bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-base">shopping_bag</span>
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        container.appendChild(card);
+    });
+}
+
+function applyFilters() {
+    const city = document.getElementById('cityFilter').value.toLowerCase();
+    const type = document.getElementById('typeFilter').value;
+    const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+    const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+    
+    const filtered = allProperties.filter(p => {
+        return (city === '' || p.city.toLowerCase().includes(city)) &&
+               (type === '' || p.property_type === type) &&
+               (p.price >= minPrice) &&
+               (p.price <= maxPrice);
+    });
+    
+    displayProperties(filtered);
+}
+
+// Load properties on page load
+document.addEventListener('DOMContentLoaded', loadProperties);
+
+// Add filter listeners
+document.getElementById('cityFilter').addEventListener('change', applyFilters);
+document.getElementById('typeFilter').addEventListener('change', applyFilters);
+document.getElementById('minPrice').addEventListener('change', applyFilters);
+document.getElementById('maxPrice').addEventListener('change', applyFilters);
+</script>
+
+</body>
+</html>

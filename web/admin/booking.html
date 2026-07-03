@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Property Management Dashboard</title>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+ <style data-purpose="global-styles">
+     * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f4f5f7; color: #334155; text-rendering: optimizeLegibility; }
+    button, input, select { font-family: inherit; font-size: inherit; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* Dashboard Layout */
+    .dashboard-container { display: flex; height: 100vh; overflow: hidden; }
+
+    /* Sidebar Styles */
+    .sidebar { width: 16rem; background-color: #ffffff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; padding: 1.5rem; overflow-y: auto; background: #fff; }
+    .sidebar-brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .brand-icon { width: 2.5rem; height: 2.5rem; border-radius: 1rem; background-color: #0f172a; display: flex; align-items: center; justify-content: center; color: #ffffff; }
+    .brand-info p { font-size: 0.875rem; color: #64748b; }
+    .brand-info h1 { font-size: 1.25rem; font-weight: 600; color: #0f172a; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-item { display: block; padding: 0.75rem 1rem; border-radius: 1rem; color: #475569; font-weight: 500; }
+    .nav-item:hover { background-color: #f1f5f9; color: #0f172a; }
+    .nav-item.active { background-color: #0f172a; color: #ffffff; }
+    .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .btn-add-property { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 1rem; background-color: #fef3c7; color: #78350f; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-add-property:hover { background-color: #fde68a; }
+    .btn-logout { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 1rem; background-color: #f43f5e; color: #ffffff; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-logout:hover { background-color: #e11d48; }
+
+    /* Main Area Content */
+    .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    
+    
+    /* Header Styles */
+    .main-header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; }
+    .header-title p { font-size: 0.875rem; color: #64748b; }
+    .header-title h2 { font-size: 1.875rem; font-weight: 600; color: #0f172a; }
+    .header-actions { display: flex; align-items: center; gap: 1rem; }
+    .icon-btn { width: 2.75rem; height: 2.75rem; border-radius: 1rem; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #475569; cursor: pointer; transition: background 0.2s; }
+    .icon-btn:hover { background-color: #e2e8f0; }
+    .profile-container,
+    .notification-container { position: relative; }
+    .profile-btn { width: 2.75rem; height: 2.75rem; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #cbd5e1; cursor: pointer; }
+    .profile-menu,
+    .notification-menu { position: absolute; right: 0; margin-top: 0.5rem; width: 16rem; background-color: #ffffff; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border: 1px solid #e2e8f0; z-index: 50; }
+    .profile-menu.hidden,
+    .notification-menu.hidden { display: none; }
+    .profile-menu a { display: block; padding: 0.75rem 1rem; font-size: 0.875rem; color: #334155; }
+    .profile-menu a:hover { background-color: #f8fafc; }
+    .notification-menu-header { padding: 0.75rem 1rem; font-size: 0.9rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; }
+    .notification-item { display: flex; flex-direction: column; padding: 0.85rem 1rem; gap: 0.25rem; color: #334155; border-bottom: 1px solid #f1f5f9; }
+    .notification-item:last-child { border-bottom: none; }
+    .notification-item:hover { background-color: #f8fafc; }
+    .notification-title { font-size: 0.95rem; font-weight: 600; }
+    .notification-time { font-size: 0.8rem; color: #64748b; }
+
+    /* Content Area Scrollable Body */
+    .scrollable-body { flex: 1; overflow-y: auto; padding: 2rem; }
+    .content-wrapper { max-width: 80rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+
+
+.dashboard-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.5rem 2rem;
+}
+
+.dashboard-header .header-actions{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    margin-top:0.5rem;
+    margin-left: auto;
+}
+.export-btn, .new-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.5rem; 
+    border-radius:1rem;
+    padding:0.75rem 1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.2s;
+}
+.export-btn{
+    background-color:#e0e7ff;
+    color:#3730a3;      
+}
+.export-btn:hover{
+    background-color:#c7d2fe;
+}
+.new-btn{
+    background-color:#d1fae5;
+    color:#065f46;
+}
+.new-btn:hover{
+    background-color:#a7f3d0;
+} 
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:1.5rem;
+    padding:0 2rem;
+}
+.stat-card{
+    background-color:#ffffff;
+    border-radius:1rem;
+    padding:1.5rem;
+    box-shadow:0 1px 2px rgba(0,0,0,0.05);
+}
+.stat-label{
+    font-size:0.875rem;
+    color:#64748b;
+}
+.stat-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:0.75rem;
+}
+.stat-row h2{
+    font-size:1.5rem; 
+    font-weight:600;
+    color:#0f172a;
+}   
+.stat-icon{
+    width:2.5rem;
+    height:2.5rem;
+    border-radius:0.75rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ffffff;
+}
+.stat-icon.blue{
+    background-color:#3b82f6;
+}
+.stat-icon.purple{
+    background-color:#8b5cf6;       
+}
+.stat-icon.green{
+    background-color:#10b981;
+}
+.stat-icon.red{
+    background-color:#ef4444;   
+}
+.success-text{
+    color:#10b981;
+}   
+.danger-text{
+    color:#ef4444;
+}
+.table-section{
+    background-color:#ffffff;
+    border-radius:1rem;
+    margin:1.5rem 2rem;     
+    padding:1.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:1.5rem;
+}
+.table-toolbar{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+}
+.search-box{
+    display:flex;   
+    align-items:center;
+    gap:0.5rem;
+    flex:1;
+    max-width:400px;
+    background-color:#f1f5f9;
+    padding:0.5rem 1rem;
+    border-radius:1rem;
+}
+.search-box input{  
+    width:100%;
+    border:none;
+    background:transparent;
+    outline:none;
+}
+.filter-btn{
+    width:2.75rem;      
+    height:2.75rem;
+    border-radius:1rem;
+    background-color:#f1f5f9;
+    display:flex;
+    align-items:center;     
+    justify-content:center;
+    color:#475569;
+    cursor:pointer;     
+    transition:background 0.2s;
+}
+.filter-btn:hover{      
+    background-color:#e2e8f0;
+}
+.table-wrapper{     
+    overflow-x:auto;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+table thead tr{
+    background-color:#f8fafc;
+}
+table thead th{
+    text-align:left;
+    padding:0.75rem;
+    font-size:0.875rem;
+    color:#64748b;
+}       
+table tbody tr{
+    border-top:1px solid #e2e8f0;
+}
+table tbody tr:hover{
+    background-color:#f1f5f9;
+}
+table tbody td{
+    padding:0.75rem;
+    font-size:0.875rem;
+    color:#334155;
+}
+.pagination{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1rem 0;
+}
+#prev-btn, #next-btn{
+    width:2.75rem;
+    height:2.75rem;
+    border-radius:1rem;
+    background-color:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#044bae;
+    cursor:pointer;
+    transition:background 0.2s;
+}  
+#prev-btn:hover, .next-btn:hover{
+    background-color:#e2e8f0;
+}
+
+.request-card{
+    background-color:#ffffff;
+    border-radius:1rem;
+    padding:1.5rem;
+    box-shadow:0 1px 2px rgba(0,0,0,0.05);
+}
+.request-header{
+    display:flex;   
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:1rem;
+}
+.new-badge{
+    background-color:#f43f5e;
+    color:#ffffff;
+    padding:0.25rem 0.75rem;  
+    border-radius:9999px;
+    font-size:0.75rem;
+    font-weight:600;    
+}
+.view-all-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.5rem;
+    border-radius:1rem;
+    background-color:#e0e7ff;
+    color:#3730a3;
+    padding:0.75rem 1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.2s;
+}
+.view-all-btn:hover{
+    background-color:#c7d2fe;
+}
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%; 
+    height:100%;
+    background-color:rgba(0,0,0,0.5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:100;    
+}
+.modal-content{
+    background-color:#ffffff;
+    border-radius:1rem;
+    padding:2rem;   
+    width:100%;
+    max-width:500px;
+    box-shadow:0 10px 15px -3px rgba(0,0,0,0.1);
+}           
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:1.5rem;
+}
+.modal-header h2{
+    font-size:1.5rem;
+    font-weight:600;
+    color:#0f172a;
+}
+.modal-header button{
+    width:2.75rem;
+    height:2.75rem;
+    border-radius:1rem;
+    background-color:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#475569;
+    cursor:pointer; 
+    transition:background 0.2s;
+}
+.modal-header button:hover{
+    background-color:#09e143;       
+}
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:0.5rem;     
+}
+.form-group label{
+    font-size:0.875rem;
+    color:#64748b;
+}
+.form-group input, .form-group select{      
+    padding:0.5rem 1rem;
+    border-radius:1rem;
+    border:1px solid #e2e8f0;
+    background-color:#f8fafc;
+    outline:none;
+    transition:border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus{
+    border-color:#3b82f6;
+}  
+.save-btn{
+    display:inline-flex;
+    margin-top: 1rem;
+    align-items:center;
+    justify-content:center;
+    gap:0.5rem;
+    border-radius:1rem;
+    background-color:#10b981;
+    color:#ffffff;
+    padding:0.75rem 1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.2s;
+}
+.save-btn:hover{
+    background-color:#059669;
+}
+.success-text{
+    color:#10b981;
+    font-weight:600;    
+}
+.danger-text{
+     color:#ef4444;
+     font-weight:600;
+}
+.growth{
+    font-size:0.75rem;
+    font-weight:600;
+}
+.growth.positive{
+    color:#10b981;
+}
+.growth.negative{
+    color:#ef4444;
+}
+.pagination{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1rem 0;
+}
+.pagination button{
+    width:2.75rem;
+    height:2.75rem;
+    border-radius:1rem;
+    background-color:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#475569;
+    cursor:pointer;
+    transition:background 0.2s;
+}
+.pagination button:hover{
+    background-color:#e2e8f0;
+}   
+.pagination-info{
+    font-size:0.875rem;
+    color:#64748b; 
+}
+.pagination-info strong{
+    color:#0f172a;
+    font-weight:600;
+}
+.pagination button:disabled{
+    background-color:#e2e8f0;
+    color:#cbd5e1;
+    cursor:not-allowed;
+}
+.pagination button:disabled:hover{
+    background-color:#e2e8f0;   
+}
+.table tbody tr:hover .action-btns{
+    opacity:1;
+    visibility:visible;
+}
+.action-btns{
+    display:flex;
+    gap:0.5rem;
+    opacity:0;
+    visibility:hidden;  
+}
+.action-btns button{
+    width:2.25rem;
+    height:2.25rem;
+    border-radius:1rem;
+    background-color:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#475569;
+    cursor:pointer;
+    transition:background 0.2s;
+}
+.action-btns button:hover{
+    background-color:#e2e8f0;
+}
+.action-btns .edit-btn{
+    background-color:#e0e7ff;
+    color:#3730a3;
+}
+.action-btns .edit-btn:hover{
+    background-color:#c7d2fe;
+}
+.action-btns .delete-btn{   
+    background-color:#fef3c7;
+    color:#78350f;
+}
+.action-btns .delete-btn:hover{
+    background-color:#fde68a;
+}   
+.table tbody td .status-badge{
+    display:inline-block;
+    padding:0.25rem 0.75rem;
+    border-radius:9999px;
+    font-size:0.75rem;
+    font-weight:600;
+    color:#ffffff;
+}
+.status-badge.Confirmed{
+    background-color:#10b981;
+}   
+.status-badge.Pending{
+    background-color:#f59e0b;
+}
+.status-badge.Cancelled{
+    background-color:#ef4444;  
+}
+.table tbody td .type-badge{
+    display:inline-block;
+    padding:0.25rem 0.75rem;
+    border-radius:9999px;
+    font-size:0.75rem;
+    font-weight:600;
+    color:#ffffff;
+}
+.type-badge.Visit{
+    background-color:#3b82f6;
+}
+.type-badge.Reservation{
+    background-color:#8b5cf6;
+}   
+.type-badge.Reservation{
+    background-color:#8b5cf6;
+}   
+.type-badge.Visit{
+    background-color:#3b82f6;
+}
+.table tbody td .property-name{
+    font-weight:600;
+    color:#0f172a;
+}   
+.table tbody td .visitor-name{
+    font-weight:500;
+    color:#334155;
+}
+.table tbody td .visit-date{
+    color:#64748b;
+    font-size:0.875rem;
+}
+.table tbody td .actions{
+    display:flex;
+    gap:0.5rem;
+}
+.table tbody td .actions button{
+    width:2.25rem;
+    height:2.25rem;
+    border-radius:1rem;
+    background-color:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#475569;
+    cursor:pointer;
+    transition:background 0.2s;
+}
+.table tbody td .actions button:hover{
+    background-color:#e2e8f0;
+}   
+.table tbody td .actions .edit-btn{
+    background-color:#e0e7ff;
+    color:#3730a3;
+}
+.table tbody td .actions .edit-btn:hover{
+    background-color:#c7d2fe;
+}
+.table tbody td .actions .delete-btn{
+    background-color:#fef3c7;
+    color:#78350f;
+}
+.table tbody td .actions .delete-btn:hover{
+    background-color:#fde68a;
+}   
+.modal.hidden{
+    display:none;
+}
+.action-btns button{
+    width:2.25rem;
+    height:2.25rem;
+    border-radius:1rem;
+    background-color:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#475569;
+    cursor:pointer;
+    transition:background 0.2s;
+}
+.action-btns button:hover{
+    background-color:#e2e8f0;   
+}
+.action-btns .edit-btn{
+    background-color:#e0e7ff;   
+    color:#3730a3;
+}
+.action-btns .edit-btn:hover{       
+    background-color:#c7d2fe;
+}
+.action-btns .delete-btn{
+    background-color:#fef3c7;
+    color:#78350f;
+}
+.action-btns .delete-btn:hover{
+    background-color:#fde68a;
+}   
+.status-badge.Confirmed{
+    background-color:#10b981;
+}
+.status-badge.Pending{
+    background-color:#f59e0b;   
+}
+.status-badge.Cancelled{
+    background-color:#ef4444;   
+}
+.type-badge.Visit{  
+    background-color:#3b82f6;   
+}
+.type-badge.Reservation{
+    background-color:#8b5cf6;   
+}
+.property-name{
+    font-weight:600;
+    color:#0f172a;  
+}
+.visitor-name{
+    font-weight:500;
+    color:#334155;  
+}
+.visit-date{
+    color:#64748b;
+    font-size:0.875rem; 
+}
+.actions{
+    display:flex;
+    gap:0.5rem;
+}
+.actions button{
+    width:2.25rem;
+    height:2.25rem;
+    border-radius:1rem;
+    background-color:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#475569;
+    cursor:pointer;
+    transition:background 0.2s;
+}
+.actions button:hover{
+    background-color:#e2e8f0;
+}
+.actions .edit-btn{
+    background-color:#e0e7ff;
+    color:#3730a3;  
+}
+.actions .edit-btn:hover{
+    background-color:#c7d2fe;
+}
+.actions .delete-btn{
+    background-color:#fef3c7;
+    color:#78350f;  
+}
+.actions .delete-btn:hover{
+    background-color:#fde68a;
+}
+.save-btn:hover{
+    background-color:#059669;
+}
+  </style>
+</head>
+<body class="text-slate-800">
+<script>
+    (function(){
+        try{
+            const logged = sessionStorage.getItem('admin_email') || localStorage.getItem('admin_email');
+            if(!logged){ window.location.href = './login.html'; }
+        }catch(e){ console.error(e); }
+    })();
+</script>
+<div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar custom-scrollbar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <span class="material-symbols-outlined">home</span>
+        </div>
+        <div class="brand-info">
+          <p>Admin Panel</p>
+          <h1>Property Hunt</h1>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">Dashboard</a>
+        <a href="properties.html" class="nav-item">Properties</a>
+        <a href="agent.html" class="nav-item">Agents</a>
+        <a href="booking.html" class="nav-item active">Bookings</a>
+        <a href="transactions.html" class="nav-item">Transactions</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-add-property">Add Property</button>
+        <a href="../index.html" class="btn-logout">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area Content -->
+    <main class="main-content">
+      <!-- Header Module -->
+           <header class="main-header">
+        <div class="header-title">
+          <p>Welcome back,</p>
+          <h2>Property Management</h2>
+        </div>
+        <div class="header-actions">
+          <div class="notification-container">
+            <button id="notificationBtn" class="icon-btn" aria-haspopup="true" aria-expanded="false">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <div id="notificationMenu" class="notification-menu hidden">
+              <div class="notification-menu-header">Notifications</div>
+              <a href="#" class="notification-item">
+                <div class="notification-title">New inquiry received</div>
+                <div class="notification-time">2m ago</div>
+              </a>
+              <a href="#" class="notification-item">
+                <div class="notification-title">Property approved</div>
+                <div class="notification-time">1h ago</div>
+              </a>
+              <a href="#" class="notification-item">
+                <div class="notification-title">New agent joined</div>
+                <div class="notification-time">Yesterday</div>
+              </a>
+            </div>
+          </div>
+          <button class="icon-btn">
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+          <div class="profile-container">
+            <button id="profileBtn" aria-haspopup="true" aria-expanded="false" class="profile-btn" style="background-image:url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80');"></button>
+            <div id="profileMenu" class="profile-menu hidden">
+              <a href="profile.html">My Profile</a>
+              <a style="color: #f43f5e;" href="web/index.html">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+    <header class="dashboard-header">
+
+        <div class="header-actions">
+
+            <button class="export-btn" id="exportBtn">
+                <i class="fa-solid fa-download"></i>
+                Export Log
+            </button>
+
+            <button class="new-btn" id="openModalBtn">
+                <i class="fa-solid fa-plus"></i>
+                New Reservation
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Total Bookings
+            </span>
+
+            <div class="stat-row">
+
+                <h2 id="totalBookings">
+                    0
+                </h2>
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-calendar"></i>
+                </div>
+
+            </div>
+
+            <small class="success-text">
+                ↑ 0% from last week
+            </small>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Pending Visits
+            </span>
+
+            <div class="stat-row">
+
+                <h2 id="pendingVisits">
+                    0
+                </h2>
+
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+
+            </div>
+
+            <small>
+                Awaiting agent approval
+            </small>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Confirmed This Week
+            </span>
+
+            <div class="stat-row">
+
+                <h2 id="confirmedVisits">
+                    0
+                </h2>
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+            </div>
+
+            <small class="success-text">
+                On track for target
+            </small>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span class="stat-label">
+                Cancellation Rate
+            </span>
+
+            <div class="stat-row">
+
+                <h2 id="cancelRate">
+                    0%
+                </h2>
+
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+            </div>
+
+            <small class="danger-text">
+                ↗ 0.8% increase
+            </small>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+
+        <!-- Table Section -->
+        <div class="table-section">
+
+            <!-- Filters -->
+            <div class="table-toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search visitor or property..."
+                    >
+
+                </div>
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+                <select id="propertyFilter">
+
+                    <option value="all">
+                        All Properties
+                    </option>
+
+                </select>
+
+                <button class="filter-btn">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+
+            </div>
+
+            <!-- Booking Table -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Visitor Name</th>
+                        <th>Property</th>
+                        <th>Date & Time</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="bookingTableBody">
+
+                    <!-- Dynamic Content -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+
+                <span id="paginationInfo">
+                    Showing 0 of 0 bookings
+                </span>
+
+                <div>
+
+                    <button id="prevBtn">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button id="nextBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Visit Requests -->
+        <aside class="sidebar">
+
+            <div class="request-card">
+
+                <div class="request-header">
+
+                    <h3>
+                        Visit Requests
+                    </h3>
+
+                    <span class="new-badge" id="newRequestCount">
+                        0 NEW
+                    </span>
+
+                </div>
+
+                <div id="requestList">
+
+                    <!-- Dynamic Requests -->
+
+                </div>
+
+                <button class="view-all-btn">
+                    View All Requests
+                </button>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</div>
+
+<!-- Reservation Modal -->
+<div class="modal hidden" id="reservationModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                New Reservation
+            </h2>
+
+            <button id="closeModalBtn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="reservationForm">
+
+            <input type="hidden" id="bookingId">
+
+            <div class="form-group">
+
+                <label>
+                    Visitor Name
+                </label>
+
+                <input
+                        type="text"
+                        id="visitorName"
+                        required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Property
+                </label>
+
+                <input
+                        type="text"
+                        id="property"
+                        required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Date & Time
+                </label>
+
+                <input
+                        type="datetime-local"
+                        id="visitDate"
+                        required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Type
+                </label>
+
+                <select id="visitType">
+
+                    <option value="Visit">
+                        Visit
+                    </option>
+
+                    <option value="Reservation">
+                        Reservation
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Status
+                </label>
+
+                <select id="bookingStatus">
+
+                    <option value="Confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+                    type="submit"
+                    class="save-btn"
+            >
+                Save Reservation
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<script>
+// Robust profile and notification menu toggle: stop propagation, update aria, close on outside click or Escape
+(() => {
+  const profileBtn = document.getElementById('profileBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  const notificationBtn = document.getElementById('notificationBtn');
+  const notificationMenu = document.getElementById('notificationMenu');
+  if (!profileBtn || !profileMenu || !notificationBtn || !notificationMenu) return;
+
+  // Ensure initial aria state
+  if (!profileBtn.hasAttribute('aria-expanded')) profileBtn.setAttribute('aria-expanded', 'false');
+  if (!notificationBtn.hasAttribute('aria-expanded')) notificationBtn.setAttribute('aria-expanded', 'false');
+
+  // Prevent clicks inside menus from closing them
+  profileMenu.addEventListener('click', (e) => e.stopPropagation());
+  notificationMenu.addEventListener('click', (e) => e.stopPropagation());
+
+  // Toggle profile menu on button click
+  profileBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isHidden = profileMenu.classList.toggle('hidden');
+    const expanded = !profileMenu.classList.contains('hidden');
+    profileBtn.setAttribute('aria-expanded', expanded.toString());
+    if (!isHidden && !notificationMenu.classList.contains('hidden')) {
+      notificationMenu.classList.add('hidden');
+      notificationBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Toggle notifications menu on button click
+  notificationBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isHidden = notificationMenu.classList.toggle('hidden');
+    const expanded = !notificationMenu.classList.contains('hidden');
+    notificationBtn.setAttribute('aria-expanded', expanded.toString());
+    if (!isHidden && !profileMenu.classList.contains('hidden')) {
+      profileMenu.classList.add('hidden');
+      profileBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Click outside closes both menus
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!target.closest('#profileBtn') && !target.closest('#profileMenu') && !target.closest('#notificationBtn') && !target.closest('#notificationMenu')) {
+      if (!profileMenu.classList.contains('hidden')) {
+        profileMenu.classList.add('hidden');
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!notificationMenu.classList.contains('hidden')) {
+        notificationMenu.classList.add('hidden');
+        notificationBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
+  // Close with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!profileMenu.classList.contains('hidden')) {
+        profileMenu.classList.add('hidden');
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!notificationMenu.classList.contains('hidden')) {
+        notificationMenu.classList.add('hidden');
+        notificationBtn.setAttribute('aria-expanded', 'false');
+      }
+      profileBtn.focus();
+    }
+  });
+})();
+</script>
+</body></html>
